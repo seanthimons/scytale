@@ -14,7 +14,7 @@
       "hash": "83456c4041c4825259753d7261e209c8e8a2f279eb4657cc946538a155274e7e"
     },
     "NAMESPACE": {
-      "hash": "a5753e55530c43ac86787178d5161285b916da47e2a875243a0214a92838087f",
+      "hash": "d685768b82115f27094325b8bb8b53455efd35c7335a1eb70c1f8739790d35d2",
       "operations": ["chemistry GET /chemical/details/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/details/search/by-cicomp-id/{cicompId}", "chemistry GET /chemical/identifier-types", "chemistry GET /chemical/identifiers/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/image/by-cichem-id/{cichemId}", "chemistry GET /chemical/properties/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/qc-level", "chemistry GET /chemical/search/contain/{query}", "chemistry GET /chemical/search/equal/{query}", "chemistry GET /chemical/search/start-with/{query}", "collections GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}", "collections GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}", "collections GET /chemical/collections", "collections GET /chemical/collections/search/by-id/{collectionId}", "collections GET /chemical/collections/search/by-name/{name}", "collections POST /chemical/collection/chemicals/integrate", "exposure GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}", "exposure GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}", "exposure GET /exposure/emission/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/predictions", "exposure GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media", "exposure GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/functional/collected/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/list-presence/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/product/category/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/product/composition/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/search/by-cichem-id/{cichemId}", "hazard GET /hazard/assessments/search/by-cichem-id/{cichemId}", "hazard GET /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}", "hazard GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/catmos/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/compara/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/exec-summary/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}", "hazard GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/summary", "targeted_assays GET /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}", "specmill validation"]
     },
     "R/api_options.R": {
@@ -74,6 +74,9 @@
     },
     "dev/init.R": {
       "hash": "aeb2f36b8dadcabf31817c19547a8ca58c83a50c041449e21ff9f0b5003127ab"
+    },
+    "man/cipher_check_updates.Rd": {
+      "hash": "1d0464653fe2f5584d119ed0631e312a370268ac287cc5647a7a03f8273a7c9e"
     },
     "man/cipher_connect.Rd": {
       "hash": "e02fb1a536d9d64eef680c35d60885b336a5f8a61a2a381c76c08df607fd2c6f"
@@ -624,7 +627,7 @@
   "inputs": {
     "DESCRIPTION": "257eae3313fdd40471ea5426579afd839cd582712ed7d33d8d114202da02b22e",
     "LICENSE": "83456c4041c4825259753d7261e209c8e8a2f279eb4657cc946538a155274e7e",
-    "NAMESPACE": "a5753e55530c43ac86787178d5161285b916da47e2a875243a0214a92838087f",
+    "NAMESPACE": "d685768b82115f27094325b8bb8b53455efd35c7335a1eb70c1f8739790d35d2",
     "R/api_options.R": "b9dfddc11de5702a94adb1ab7b0dc1ede857588ca6b1b15c7f50a2165b625846",
     "R/api_request.R": "d80cf37e87ad6b80b54e7bdfc018c67ca29a1ef7852b0b250994c11970745974",
     "R/api_validation.R": "63a87dff875f1d9b3c5b889594d8de76cdde76373660db341a1ecd20897d67f2",
@@ -633,19 +636,21 @@
     "R/connect.R": "4e070dc1531cf55fb1ba10534499db1547f4c317b58d090cb184caafa56d780c",
     "R/download.R": "26723e522def76a27d688eee53c0c684722f958b65a3c2d1e4173afdf31569f9",
     "R/exposure.R": "edad096c6c0ace48ca91fbf8ee0e3647cca36839ae239f48c717c0584b99ddf1",
-    "R/figshare.R": "8a81fa8410e473e21bdd8a7c6f7ecaa43303cd2d0ddcace6c31aa3ee0ae7c6c1",
+    "R/figshare.R": "2012e2e310b8d9424137ee9a941cc1811693e1bdeaa237404c9ee1cdd87b55e2",
     "R/hazard.R": "aa69605628515099a4cf247c391d7ea05ae787c33ec80b0a0a0054ffab6b29f1",
     "R/lookup.R": "7da5cde4711e225bd3f6f97c43ef1bef546c3438b4ac30001290f2879caf1288",
     "R/targeted_assays.R": "f8bec9c6c979101810e4d4ea752f64191d3c301d0dc0b99796def3b988f1a6ff",
     "R/toxicokinetics.R": "e7aa12cdee6d5240d3353fb5c7eb75abe6a2634dcef70a5a37b7b76c812fbead",
+    "R/updates.R": "8cd82717513d0fd7abde0f8253a6fa05dd70a37bd5065d97b692b1ba62215008",
     "apis/chemistry.yml": "b508d8dc05ea841b3ba77d046f9020d42bfdac9ead277f2da853d6ec61422338",
     "apis/collections.yml": "e62e53fcd39dbd6c3de95d442ca9d26a14a1be6538790d498f34d2993ef4616b",
     "apis/exposure.yml": "9e42a1bcbf5aa276271c7af8a1c3e7a8f77edc60f5b3d5b3563a62f28c3ef4a6",
     "apis/hazard.yml": "079a0ec704cf16f2d2c8f7ce3e2b47f24dd7c1245e63a9afa679fab43361ce5c",
     "apis/targeted_assays.yml": "c0eadd6a082e3094304a69dfea623ca2f2d73aa27bdd10b4273f9abc454d0272",
     "apis/toxicokinetics.yml": "ebfbbe908b9186adc94ba1fd192ff10ae06daed73a5b34de2d31900a286965d1",
+    "man/cipher_check_updates.Rd": "1d0464653fe2f5584d119ed0631e312a370268ac287cc5647a7a03f8273a7c9e",
     "man/cipher_connect.Rd": "e02fb1a536d9d64eef680c35d60885b336a5f8a61a2a381c76c08df607fd2c6f",
-    "man/cipher_databases.Rd": "5aab32e8fd3db3bbe276a757df4d67309f59f5baf76a1ddcefd20308cf2dccab",
+    "man/cipher_databases.Rd": "9d147ea1cf0dc308e0c22b8593d96836fa88bad53c1ee621338dcdb34d84ff01",
     "man/cipher_download.Rd": "7e3740250059554b2ee15b82fa8033f5b29b4b44810435e9a35fd6a42c918c8d",
     "man/cipher_lookup.Rd": "29090949ec896fa335493d370c43dffb43e4d19765a8bb3a6f10f2641bff3f97",
     "man/get_chemical_collection_chemicals_by_cichem_id.Rd": "f9469647716b429fae8f449126612d51bb63452f441178de8d5eac8856b9f07f",

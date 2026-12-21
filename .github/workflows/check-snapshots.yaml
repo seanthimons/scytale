@@ -1,0 +1,52 @@
+name: Check CIPHER snapshots
+
+on:
+  schedule:
+    - cron: "23 7 * * 1" # Mondays at 07:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: cipher-snapshots
+  cancel-in-progress: false
+
+jobs:
+  snapshots:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          packages: any::httr2, any::jsonlite
+          dependencies: '"hard"'
+
+      - name: Test snapshot reporting offline
+        run: Rscript --vanilla dev/test-snapshots.R
+
+      - name: Read previous snapshot reports, including closed issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate 'repos/{owner}/{repo}/issues?state=all&per_page=100&creator=github-actions%5Bbot%5D' \
+            --jq '.[] | select(.pull_request == null) | .body // ""' > "$RUNNER_TEMP/reported.txt"
+
+      - name: Compare quarterly release labels on Figshare
+        run: Rscript --vanilla dev/check-snapshots.R "$RUNNER_TEMP/reported.txt" "$RUNNER_TEMP/issue.json"
+
+      - name: Report newly published datasets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -s "$RUNNER_TEMP/issue.json" ]]; then
+            gh api 'repos/{owner}/{repo}/issues' --method POST --input "$RUNNER_TEMP/issue.json" --jq .html_url
+          fi

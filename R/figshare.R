@@ -23,7 +23,7 @@ cipher_articles <- c(
 #' @return A data frame with dataset keys, download sizes in bytes (compressed
 #'   for ZIPs), article IDs and versions, file IDs, names, MD5 checksums
 #'   (NA if unavailable), download URLs and versioned article URLs.
-#' @seealso \code{\link{cipher_download}}
+#' @seealso \code{\link{cipher_check_updates}}, \code{\link{cipher_download}}
 #' @examples
 #' \dontrun{
 #' cipher_databases()
@@ -93,16 +93,15 @@ positive_integer <- function(x) {
   is.numeric(x) && length(x) == 1L && is.finite(x) && x > 0 && x == floor(x)
 }
 
+# Quarterly archives and extracted databases share the same release label.
+platform_db_pattern <- '^ciri-dp_([a-z0-9_]+)_([0-9]{4}q[1-4])_r([0-9]+)[.]duckdb$'
+
 article_files <- function(article, key, url) {
   platform <- key == 'platform'
   suffix <- if (platform) '.duckdb.zip' else '.duckdb'
   files <- Filter(function(f) endsWith(f$name, suffix), article$files)
   if (!length(files)) {
     stop('No ', suffix, ' files in article ', article$id)
-  }
-  if (platform) {
-    # Strip the release and revision so the key survives a quarterly update.
-    pattern <- '^ciri-dp_([a-z0-9_]+)_[0-9]{4}q[1-4]_r[0-9]+[.]duckdb[.]zip$'
   }
   rows <- lapply(files, function(f) {
     if (
@@ -117,10 +116,11 @@ article_files <- function(article, key, url) {
       stop('Invalid file metadata for article ', article$id)
     }
     if (platform) {
-      if (!grepl(pattern, f$name)) {
+      db <- sub('[.]zip$', '', f$name)
+      if (!grepl(platform_db_pattern, db)) {
         stop('Unrecognized platform archive: ', f$name)
       }
-      key <- paste0('platform/', sub(pattern, '\\1', f$name))
+      key <- paste0('platform/', sub(platform_db_pattern, '\\1', db))
     }
     md5 <- f$computed_md5
     if (is.null(md5) || identical(md5, '')) {

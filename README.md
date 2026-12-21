@@ -137,6 +137,39 @@ the latest version of that article. Record the catalog row with the file ID,
 MD5 and versioned article URL for reproducibility. Check the license and
 citation for each publication.
 
+## Check for quarterly updates
+
+`cipher_check_updates()` compares the newest local copy of each platform
+dataset with the [Figshare article](https://api.figshare.com/v2/articles/35297437).
+It reads filenames and public metadata without opening or downloading databases.
+Use the folder you passed to `cipher_download()`, or compare with a pinned
+article version without keeping any local files.
+
+```r
+library(scytale)
+
+# Check all datasets against the original release
+updates <- cipher_check_updates(version = 1)
+updates[updates$update_available, ]
+
+# Check just the CICHEM snapshot saved earlier
+cichem <- cipher_check_updates("platform/cichem_views", dest_dir = "~/cipher-data")
+cichem[c("baseline", "latest", "status", "version")]
+```
+
+`new_quarter` and `new_revision` distinguish a quarterly release from a
+correction within a quarter. An article edit with unchanged release labels
+doesn't trigger an update. Missing local datasets appear as `not_downloaded`.
+To fetch a specific update, pass that row's `dataset` and `version` to
+`cipher_download()`. Earlier snapshots stay in place.
+
+The [snapshot workflow](https://github.com/seanthimons/scytale/actions/workflows/check-snapshots.yaml)
+checks the platform article every Monday at 07:23 UTC. You can also run it
+manually from GitHub Actions on `main`. It compares against version 1 and
+opens one issue listing previously unreported snapshots, including revisions
+and new datasets. It checks both open and closed reports, so closing an issue
+acknowledges those snapshots. The workflow downloads no databases.
+
 ## Query a remote source
 
 Pass a `source/` key to `cipher_connect()`. DuckDB uses its
@@ -239,6 +272,7 @@ Check mode also verifies implementation and contract coverage. Keep
 scaffold in a fresh directory.
 
 The package owns the HTTP helper and session controls. Figshare and DuckDB
-code lives in `R/figshare.R`, `R/download.R`, `R/connect.R` and `R/lookup.R`. Tests use
+code lives in `R/figshare.R`, `R/updates.R`, `R/download.R`, `R/connect.R` and
+`R/lookup.R`. Tests use
 reduced public metadata and small local fixtures. Routine tests make no
 live requests.

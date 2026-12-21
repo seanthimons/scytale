@@ -32,5 +32,5 @@ cipher_databases("source/ciexpo_media", version = 2)
 }
 }
 \seealso{
-\code{\link{cipher_download}}
+\code{\link{cipher_check_updates}}, \code{\link{cipher_download}}
 }
