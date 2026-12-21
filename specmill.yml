@@ -1,0 +1,48 @@
+config_version: 1
+# Package identity; keep consistent with DESCRIPTION.
+package: scytale
+# Service configuration files, relative to the package root.
+services:
+- apis/chemistry.yml
+- apis/collections.yml
+- apis/exposure.yml
+- apis/hazard.yml
+- apis/targeted_assays.yml
+- apis/toxicokinetics.yml
+# Package-wide limits: services cannot re-enable these excluded methods or paths.
+selection:
+  methods:
+  - GET
+  - POST
+  - PUT
+  - PATCH
+  - DELETE
+  - HEAD
+  - OPTIONS
+  - TRACE
+  exclude: []
+# Default runtime helper; services may override it.
+helper: api_request
+# Generate help and exports unless a service overrides this setting.
+documentation: yes
+# Shared settings; service defaults and individual overrides take precedence.
+# Request controls: seconds per attempt, retries after the first attempt, and explicit write replay permission.
+# Runtime package.request options override these generated defaults.
+# Keep function names and output files in service YAML.
+defaults:
+  implementation: generated
+  request_controls:
+    timeout: 30
+    max_retries: 0
+    retry_writes: no
+    throttle:
+      capacity: 5
+      fill_time_s: 1
+  batch:
+    max_items: ~
+    max_bytes: ~
+# authentication: {} # Opt in to generated auth when the schema declares security.
+# Optional formatting: uncomment and use your exact installed air version.
+# formatter: {name: air, version: "0.9.0"}
+# Callback source files to fingerprint; pass their functions via callbacks, too.
+callback_files: []

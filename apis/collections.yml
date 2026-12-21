@@ -1,0 +1,154 @@
+id: collections
+# Local schema files; patterns are file globs, exclude matches basenames by regex.
+# All paths resolve from the package root.
+schemas:
+  files:
+  - schema/openapi.json
+  patterns: []
+  exclude: []
+# An operation must pass methods AND include AND not match exclude (path regexes).
+# Keep only GET and POST below to omit PUT/PATCH/DELETE wrappers.
+# Leave their include/name entries in place; regeneration removes unchanged owned output.
+# An empty include selects nothing; remove include to allow every matching operation.
+selection:
+  methods:
+  - GET
+  - POST
+  exclude: []
+  include:
+  - POST /chemical/collection/chemicals/integrate
+  - GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}
+  - GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}
+  - GET /chemical/collections
+  - GET /chemical/collections/search/by-id/{collectionId}
+  - GET /chemical/collections/search/by-name/{name}
+# Edit the public R function names here; keys stay METHOD /original/path.
+names:
+  POST /chemical/collection/chemicals/integrate: post_chemical_collection_chemicals_integrate
+  GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}: get_chemical_collection_chemicals_by_cichem_id
+  GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}: get_chemical_collection_chemicals_by_collection_id
+  GET /chemical/collections: get_chemical_collections
+  GET /chemical/collections/search/by-id/{collectionId}: get_chemical_collections_by_id
+  GET /chemical/collections/search/by-name/{name}: get_chemical_collections_by_name
+# Shared operation settings. Per-operation settings below override these.
+# file groups wrappers in one R file; omit it for one file per function.
+
+# docs can set title, description, return, parameters, examples, tags and lifecycle.
+defaults:
+  file: R/collections.R
+  docs:
+    tags:
+      family: Collections endpoints
+operations:
+  POST /chemical/collection/chemicals/integrate:
+    body: {description: "A list with collections, a list of groups of integer collection IDs. For example, list(collections = list(list(856L)))."}
+    docs:
+      return: A list of matching chemicals.
+  GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of chemicaldetails, full, cipher-chm-cols, cipher-chm-cols-histo, cipher-exp-cols, cipher-exp-cols-histo, cipher-hzd-cols, cipher-hzd-cols-histo, cipher-tk-cols, cipher-tk-cols-histo."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "chemicaldetails"}
+  GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}:
+    parameters:
+      path collectionId: {"name": "collection_id", "description": "Use collectionId from the catalog. The row id can differ."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of chemicaldetails, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"collection_id": 856, "projection": "chemicaldetails"}
+  GET /chemical/collections:
+    parameters:
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard, full, cipher-chm-cols, cipher-chm-cols-histo, cipher-exp-cols, cipher-exp-cols-histo, cipher-hzd-cols, cipher-hzd-cols-histo, cipher-hzd-thmb, cipher-tk-cols, cipher-tk-cols-histo, cipher-exp-thmb, cipher-tk-thmb."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"projection": "standard"}
+  GET /chemical/collections/search/by-id/{collectionId}:
+    parameters:
+      path collectionId: {"name": "collection_id", "description": "Use collectionId from the catalog. The row id can differ."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of full, name."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"collection_id": 856, "projection": "full"}
+  GET /chemical/collections/search/by-name/{name}:
+    parameters:
+      path name: {"name": "name", "description": "Collection name as plain text."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of full, name."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"name": "CIEXPO-Use: elasticizer", "projection": "full"}
+# Fixed helper calls for offline request tests.
+response_fixture: {ok: true}
+contracts:
+  post_chemical_collection_chemicals_integrate:
+    inputs: {"body": {"collections": [[856]]}}
+    request:
+      method: POST
+      path: /chemical/collection/chemicals/integrate
+      path_params: []
+      query: []
+      body: {"collections": [[856]]}
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_collection_chemicals_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "chemicaldetails"}
+    request:
+      method: GET
+      path: /chemical/collection/chemicals/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "chemicaldetails"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_collection_chemicals_by_collection_id:
+    inputs: {"collection_id": 856, "projection": "chemicaldetails"}
+    request:
+      method: GET
+      path: /chemical/collection/chemicals/search/by-collection-id/{collectionId}
+      path_params: {"collectionId": 856}
+      query: {"projection": "chemicaldetails"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_collections:
+    inputs: {"projection": "standard"}
+    request:
+      method: GET
+      path: /chemical/collections
+      path_params: []
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_collections_by_id:
+    inputs: {"collection_id": 856, "projection": "full"}
+    request:
+      method: GET
+      path: /chemical/collections/search/by-id/{collectionId}
+      path_params: {"collectionId": 856}
+      query: {"projection": "full"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_collections_by_name:
+    inputs: {"name": "CIEXPO-Use: elasticizer", "projection": "full"}
+    request:
+      method: GET
+      path: /chemical/collections/search/by-name/{name}
+      path_params: {"name": "CIEXPO-Use: elasticizer"}
+      query: {"projection": "full"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}

@@ -1,0 +1,178 @@
+id: targeted_assays
+# Local schema files; patterns are file globs, exclude matches basenames by regex.
+# All paths resolve from the package root.
+schemas:
+  files:
+  - schema/openapi.json
+  patterns: []
+  exclude: []
+# An operation must pass methods AND include AND not match exclude (path regexes).
+# Keep only GET and POST below to omit PUT/PATCH/DELETE wrappers.
+# Leave their include/name entries in place; regeneration removes unchanged owned output.
+# An empty include selects nothing; remove include to allow every matching operation.
+selection:
+  methods:
+  - GET
+  - POST
+  exclude: []
+  include:
+  - GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}
+  - GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}
+  - GET /hazard/targeted-assays/bioactivity/mc/summary
+  - GET /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}
+  - GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}
+  - GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}
+  - GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}
+# Edit the public R function names here; keys stay METHOD /original/path.
+names:
+  GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}: get_hazard_targeted_assays_bioactivity_assay_list_by_cichem_id
+  GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}: get_hazard_targeted_assays_bioactivity_mc_representative_by_cichem_id
+  GET /hazard/targeted-assays/bioactivity/mc/summary: get_hazard_targeted_assays_bioactivity_mc_summary
+  GET /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}: get_hazard_targeted_assays_bioactivity_minimum_by_cichem_id
+  GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}: get_hazard_targeted_assays_bioactivity_by_cichem_id
+  GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}: get_hazard_targeted_assays_bioactivity_summary_assay_list_by_cichem_id
+  GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}: get_hazard_targeted_assays_bioactivity_summary_by_cichem_id
+# Shared operation settings. Per-operation settings below override these.
+# file groups wrappers in one R file; omit it for one file per function.
+
+# docs can set title, description, return, parameters, examples, tags and lifecycle.
+defaults:
+  file: R/targeted_assays.R
+  docs:
+    tags:
+      family: Targeted assays endpoints
+operations:
+  GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-potency-assay-list, cipher-potency-tissue."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-potency-assay-list"}
+  GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-mbc-dist-histo."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-mbc-dist-histo"}
+  GET /hazard/targeted-assays/bioactivity/mc/summary:
+    parameters:
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-mc-sum-med-ac50."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"projection": "cipher-mc-sum-med-ac50"}
+  GET /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-potency-details, detail."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-potency-details"}
+  GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-lst-cov-histo, cipher-lst-active-histo."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-lst-cov-histo"}
+  GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-ta-exec-sum, cipher-assay-summary."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-ta-exec-sum"}
+# Fixed helper calls for offline request tests.
+response_fixture: {ok: true}
+contracts:
+  get_hazard_targeted_assays_bioactivity_assay_list_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-potency-assay-list"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-potency-assay-list"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_targeted_assays_bioactivity_mc_representative_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-mbc-dist-histo"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-mbc-dist-histo"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_targeted_assays_bioactivity_mc_summary:
+    inputs: {"projection": "cipher-mc-sum-med-ac50"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/mc/summary
+      path_params: []
+      query: {"projection": "cipher-mc-sum-med-ac50"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_targeted_assays_bioactivity_minimum_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_targeted_assays_bioactivity_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-potency-details"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-potency-details"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_targeted_assays_bioactivity_summary_assay_list_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-lst-cov-histo"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-lst-cov-histo"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_targeted_assays_bioactivity_summary_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-ta-exec-sum"}
+    request:
+      method: GET
+      path: /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-ta-exec-sum"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}

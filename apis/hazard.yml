@@ -1,0 +1,325 @@
+id: hazard
+# Local schema files; patterns are file globs, exclude matches basenames by regex.
+# All paths resolve from the package root.
+schemas:
+  files:
+  - schema/openapi.json
+  patterns: []
+  exclude: []
+# An operation must pass methods AND include AND not match exclude (path regexes).
+# Keep only GET and POST below to omit PUT/PATCH/DELETE wrappers.
+# Leave their include/name entries in place; regeneration removes unchanged owned output.
+# An empty include selects nothing; remove include to allow every matching operation.
+selection:
+  methods:
+  - GET
+  - POST
+  exclude: []
+  include:
+  - GET /hazard/assessments/search/by-cichem-id/{cichemId}
+  - GET /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}
+  - GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}
+  - GET /hazard/models/catmos/search/by-cichem-id/{cichemId}
+  - GET /hazard/models/compara/search/by-cichem-id/{cichemId}
+  - GET /hazard/models/exec-summary/search/by-cichem-id/{cichemId}
+  - GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}
+  - GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}
+  - GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}
+  - GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}
+  - GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}
+  - GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}
+  - GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}
+  - GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}
+# Edit the public R function names here; keys stay METHOD /original/path.
+names:
+  GET /hazard/assessments/search/by-cichem-id/{cichemId}: get_hazard_assessments_by_cichem_id
+  GET /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}: get_hazard_carcinogenic_classifications_by_cichem_id
+  GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}: get_hazard_in_vivo_summaries_by_cichem_id
+  GET /hazard/models/catmos/search/by-cichem-id/{cichemId}: get_hazard_models_catmos_by_cichem_id
+  GET /hazard/models/compara/search/by-cichem-id/{cichemId}: get_hazard_models_compara_by_cichem_id
+  GET /hazard/models/exec-summary/search/by-cichem-id/{cichemId}: get_hazard_models_exec_summary_by_cichem_id
+  GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}: get_hazard_models_toxcast_ar_by_cichem_id
+  GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}: get_hazard_models_toxcast_er_by_cichem_id
+  GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}: get_hazard_profiling_htpp_category_by_cichem_id
+  GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}: get_hazard_profiling_htpp_feature_by_cichem_id
+  GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}: get_hazard_profiling_htpp_pod_by_cichem_id
+  GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}: get_hazard_profiling_httr_pod_by_cichem_id
+  GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}: get_hazard_profiling_httr_signature_by_cichem_id
+  GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}: get_hazard_skin_sensitization_by_cichem_id
+# Shared operation settings. Per-operation settings below override these.
+# file groups wrappers in one R file; omit it for one file per function.
+
+# docs can set title, description, return, parameters, examples, tags and lifecycle.
+defaults:
+  file: R/hazard.R
+  docs:
+    tags:
+      family: Hazard endpoints
+operations:
+  GET /hazard/assessments/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-exec-summary, noncancer-assessments, assessments-cancer-potency, detail."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-exec-summary"}
+  GET /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-exec-summary, detail, in-vivo-human, in-vivo-dose-response, in-vivo-endocrine-screening, in-vivo-mortality-response."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-exec-summary"}
+  GET /hazard/models/catmos/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-catmos."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-catmos"}
+  GET /hazard/models/compara/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-compara."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-compara"}
+  GET /hazard/models/exec-summary/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-toxcast-ar."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-toxcast-ar"}
+  GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-toxcast-er."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-toxcast-er"}
+  GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of summary, detail."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "summary"}
+  GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-htpp-feature."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-pod."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-httr-pod."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-httr-signature, detail."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-httr-signature"}
+  GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of summary, detail."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "summary"}
+# Fixed helper calls for offline request tests.
+response_fixture: {ok: true}
+contracts:
+  get_hazard_assessments_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-exec-summary"}
+    request:
+      method: GET
+      path: /hazard/assessments/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-exec-summary"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_carcinogenic_classifications_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_in_vivo_summaries_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-exec-summary"}
+    request:
+      method: GET
+      path: /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-exec-summary"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_models_catmos_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-catmos"}
+    request:
+      method: GET
+      path: /hazard/models/catmos/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-catmos"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_models_compara_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-compara"}
+    request:
+      method: GET
+      path: /hazard/models/compara/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-compara"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_models_exec_summary_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /hazard/models/exec-summary/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_models_toxcast_ar_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-toxcast-ar"}
+    request:
+      method: GET
+      path: /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-toxcast-ar"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_models_toxcast_er_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-toxcast-er"}
+    request:
+      method: GET
+      path: /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-toxcast-er"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_profiling_htpp_category_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "summary"}
+    request:
+      method: GET
+      path: /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "summary"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_profiling_htpp_feature_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_profiling_htpp_pod_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_profiling_httr_pod_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_profiling_httr_signature_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-httr-signature"}
+    request:
+      method: GET
+      path: /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-httr-signature"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_hazard_skin_sensitization_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "summary"}
+    request:
+      method: GET
+      path: /hazard/skin-sensitization/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "summary"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}

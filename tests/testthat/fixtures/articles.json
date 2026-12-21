@@ -1,0 +1,212 @@
+{
+  "34436973": {
+    "id": 34436973,
+    "version": 2,
+    "files": [
+      {
+        "name": "CIEXPO_Use_DataDictionary_V1.csv",
+        "size": 22987,
+        "id": 72794752,
+        "download_url": "https://ndownloader.figshare.com/files/72794752",
+        "computed_md5": "f175103734d2c125cc02a30d231de6c2",
+        "supplied_md5": "f175103734d2c125cc02a30d231de6c2"
+      },
+      {
+        "name": "ciexpo_use_V1.duckdb",
+        "size": 510668800,
+        "id": 72794755,
+        "download_url": "https://ndownloader.figshare.com/files/72794755",
+        "computed_md5": "c2538f0bb4d4f93f829dcdf26b7a4820",
+        "supplied_md5": "c2538f0bb4d4f93f829dcdf26b7a4820"
+      }
+    ]
+  },
+  "34439610": {
+    "id": 34439610,
+    "version": 2,
+    "files": [
+      {
+        "name": "CIEXPO_Media_DataDictionary_V1.csv",
+        "size": 31038,
+        "id": 72794929,
+        "download_url": "https://ndownloader.figshare.com/files/72794929",
+        "computed_md5": "e07713d364202b63f3bcd49e01cac982",
+        "supplied_md5": "e07713d364202b63f3bcd49e01cac982"
+      },
+      {
+        "name": "ciexpo_media_V1.duckdb",
+        "size": 5364789248,
+        "id": 72794935,
+        "download_url": "https://ndownloader.figshare.com/files/72794935",
+        "computed_md5": "653b9b05b7ba70362a2bfb6bd057c72a",
+        "supplied_md5": "653b9b05b7ba70362a2bfb6bd057c72a"
+      }
+    ]
+  },
+  "34448379": {
+    "id": 34448379,
+    "version": 2,
+    "files": [
+      {
+        "name": "CIEXPO_Emission_DataDictionary_V1.csv",
+        "size": 19025,
+        "id": 72794869,
+        "download_url": "https://ndownloader.figshare.com/files/72794869",
+        "computed_md5": "e51a2483165f51eaea2d7caeecf7ffd2",
+        "supplied_md5": "e51a2483165f51eaea2d7caeecf7ffd2"
+      },
+      {
+        "name": "ciexpo_emission_V1.duckdb",
+        "size": 69480448,
+        "id": 72794872,
+        "download_url": "https://ndownloader.figshare.com/files/72794872",
+        "computed_md5": "9d5368fa939db15cca95c2fda8965373",
+        "supplied_md5": "9d5368fa939db15cca95c2fda8965373"
+      }
+    ]
+  },
+  "34449465": {
+    "id": 34449465,
+    "version": 2,
+    "files": [
+      {
+        "name": "CIEXPO_Intake_DataDictionary_V1.csv",
+        "size": 8473,
+        "id": 72794716,
+        "download_url": "https://ndownloader.figshare.com/files/72794716",
+        "computed_md5": "cad49677979a7cc8175e7038e1322a11",
+        "supplied_md5": "cad49677979a7cc8175e7038e1322a11"
+      },
+      {
+        "name": "ciexpo_intake_V1.duckdb",
+        "size": 237252608,
+        "id": 72794719,
+        "download_url": "https://ndownloader.figshare.com/files/72794719",
+        "computed_md5": "",
+        "supplied_md5": "b4db64d5ddcab4fe23e1ef9053df2285"
+      }
+    ]
+  },
+  "34500729": {
+    "id": 34500729,
+    "version": 1,
+    "files": [
+      {
+        "name": "2026-10-14_citox_profiling.duckdb",
+        "size": 90714112,
+        "id": 70144602,
+        "download_url": "https://ndownloader.figshare.com/files/70144602",
+        "computed_md5": "72fef2e0bb49f3eb4dc63392f99a454d",
+        "supplied_md5": "72fef2e0bb49f3eb4dc63392f99a454d"
+      }
+    ]
+  },
+  "35054437": {
+    "id": 35054437,
+    "version": 1,
+    "files": [
+      {
+        "name": "2026-10-08_citk.duckdb",
+        "size": 31207424,
+        "id": 71793751,
+        "download_url": "https://ndownloader.figshare.com/files/71793751",
+        "computed_md5": "2760755b09538f1afc61ccec2dac5e70",
+        "supplied_md5": "2760755b09538f1afc61ccec2dac5e70"
+      }
+    ]
+  },
+  "35297437": {
+    "id": 35297437,
+    "version": 1,
+    "files": [
+      {
+        "name": "Release Notes Data Platform 2026Q4.pdf",
+        "size": 171782,
+        "id": 72704566,
+        "download_url": "https://ndownloader.figshare.com/files/72704566",
+        "computed_md5": "2c9cf9613dc0d614954c482f11573594",
+        "supplied_md5": "2c9cf9613dc0d614954c482f11573594"
+      },
+      {
+        "name": "ciri-dp_ciexpo_emission_2026q4_r1.duckdb.zip",
+        "size": 10210149,
+        "id": 72658963,
+        "download_url": "https://ndownloader.figshare.com/files/72658963",
+        "computed_md5": "958c06141905355ebd8948231c086bf4",
+        "supplied_md5": "958c06141905355ebd8948231c086bf4"
+      },
+      {
+        "name": "ciri-dp_ciexpo_intake_2026q4_r1.duckdb.zip",
+        "size": 27484685,
+        "id": 72658972,
+        "download_url": "https://ndownloader.figshare.com/files/72658972",
+        "computed_md5": "e528c8235f346084b5028ef4d6228998",
+        "supplied_md5": "e528c8235f346084b5028ef4d6228998"
+      },
+      {
+        "name": "ciri-dp_ciexpo_media_2026q4_r1.duckdb.zip",
+        "size": 125809375,
+        "id": 72658984,
+        "download_url": "https://ndownloader.figshare.com/files/72658984",
+        "computed_md5": "4eb2549149e9c6187a875d67b0c76d64",
+        "supplied_md5": "4eb2549149e9c6187a875d67b0c76d64"
+      },
+      {
+        "name": "ciri-dp_ciexpo_use_2026q4_r1.duckdb.zip",
+        "size": 85020218,
+        "id": 72658990,
+        "download_url": "https://ndownloader.figshare.com/files/72658990",
+        "computed_md5": "959054c3f4064d06df79c093e270cfff",
+        "supplied_md5": "959054c3f4064d06df79c093e270cfff"
+      },
+      {
+        "name": "ciri-dp_citox_profiling_2026q4_r1.duckdb.zip",
+        "size": 57243087,
+        "id": 72658996,
+        "download_url": "https://ndownloader.figshare.com/files/72658996",
+        "computed_md5": "21fd18a3e0ff4846b574b9cbf7c6d0d2",
+        "supplied_md5": "21fd18a3e0ff4846b574b9cbf7c6d0d2"
+      },
+      {
+        "name": "ciri-dp_ivive_2026q4_r1.duckdb.zip",
+        "size": 35813421,
+        "id": 72659005,
+        "download_url": "https://ndownloader.figshare.com/files/72659005",
+        "computed_md5": "92700445f2442611ffa32e4b392fb89c",
+        "supplied_md5": "92700445f2442611ffa32e4b392fb89c"
+      },
+      {
+        "name": "ciri-dp_targeted_assays_2026q4_r1.duckdb.zip",
+        "size": 2307635804,
+        "id": 72659608,
+        "download_url": "https://ndownloader.figshare.com/files/72659608",
+        "computed_md5": "3e4e7d23fef5a6c3d152ec35f4f3a073",
+        "supplied_md5": "3e4e7d23fef5a6c3d152ec35f4f3a073"
+      },
+      {
+        "name": "ciri-dp_cichem_views_2026q4_r1.duckdb.zip",
+        "size": 1228118981,
+        "id": 72659770,
+        "download_url": "https://ndownloader.figshare.com/files/72659770",
+        "computed_md5": "52fc15de3680db7020e9aa2df40fb4b4",
+        "supplied_md5": "52fc15de3680db7020e9aa2df40fb4b4"
+      },
+      {
+        "name": "ciri-dp_citox_tam_2026q4_r1.duckdb.zip",
+        "size": 1093843792,
+        "id": 72660283,
+        "download_url": "https://ndownloader.figshare.com/files/72660283",
+        "computed_md5": "f24e71e7581ab993075b1ebdd0d51ecd",
+        "supplied_md5": "f24e71e7581ab993075b1ebdd0d51ecd"
+      },
+      {
+        "name": "ciri-dp_dp_2026q4_r1.duckdb.zip",
+        "size": 1022022456,
+        "id": 72660391,
+        "download_url": "https://ndownloader.figshare.com/files/72660391",
+        "computed_md5": "8cc703e5780922306e2522614be70804",
+        "supplied_md5": "8cc703e5780922306e2522614be70804"
+      }
+    ]
+  }
+}

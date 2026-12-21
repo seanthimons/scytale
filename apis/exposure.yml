@@ -1,0 +1,477 @@
+id: exposure
+# Local schema files; patterns are file globs, exclude matches basenames by regex.
+# All paths resolve from the package root.
+schemas:
+  files:
+  - schema/openapi.json
+  patterns: []
+  exclude: []
+# An operation must pass methods AND include AND not match exclude (path regexes).
+# Keep only GET and POST below to omit PUT/PATCH/DELETE wrappers.
+# Leave their include/name entries in place; regeneration removes unchanged owned output.
+# An empty include selects nothing; remove include to allow every matching operation.
+selection:
+  methods:
+  - GET
+  - POST
+  exclude: []
+  include:
+  - GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}
+  - GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}
+  - GET /exposure/emission/search/by-cichem-id/{cichemId}
+  - GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}
+  - GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}
+  - GET /exposure/intake/predictions
+  - GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}
+  - GET /exposure/intake/search/by-cichem-id/{cichemId}
+  - GET /exposure/media
+  - GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}
+  - GET /exposure/media/search/by-cichem-id/{cichemId}
+  - GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/functional/collected/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/list-presence/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/product/category/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/product/composition/search/by-cichem-id/{cichemId}
+  - GET /exposure/use/search/by-cichem-id/{cichemId}
+# Edit the public R function names here; keys stay METHOD /original/path.
+names:
+  GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}: get_exposure_emission_predicted_by_cichem_id
+  GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}: get_exposure_emission_production_use_by_cichem_id
+  GET /exposure/emission/search/by-cichem-id/{cichemId}: get_exposure_emission_by_cichem_id
+  GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}: get_exposure_intake_inferences_by_cichem_id
+  GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}: get_exposure_intake_pathways_by_cichem_id
+  GET /exposure/intake/predictions: get_exposure_intake_predictions
+  GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}: get_exposure_intake_predictions_by_cichem_id
+  GET /exposure/intake/search/by-cichem-id/{cichemId}: get_exposure_intake_by_cichem_id
+  GET /exposure/media: get_exposure_media
+  GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}: get_exposure_media_sample_summary_by_cichem_id
+  GET /exposure/media/search/by-cichem-id/{cichemId}: get_exposure_media_by_cichem_id
+  GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}: get_exposure_media_study_detections_by_cichem_id
+  GET /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}: get_exposure_use_cdr_consumer_by_cichem_id
+  GET /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}: get_exposure_use_cdr_consumer_summary_by_cichem_id
+  GET /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}: get_exposure_use_cdr_industrial_by_cichem_id
+  GET /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}: get_exposure_use_cdr_industrial_summary_by_cichem_id
+  GET /exposure/use/functional/collected/search/by-cichem-id/{cichemId}: get_exposure_use_functional_collected_by_cichem_id
+  GET /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}: get_exposure_use_functional_predicted_by_cichem_id
+  GET /exposure/use/list-presence/search/by-cichem-id/{cichemId}: get_exposure_use_list_presence_by_cichem_id
+  GET /exposure/use/product/category/search/by-cichem-id/{cichemId}: get_exposure_use_product_category_by_cichem_id
+  GET /exposure/use/product/composition/search/by-cichem-id/{cichemId}: get_exposure_use_product_composition_by_cichem_id
+  GET /exposure/use/search/by-cichem-id/{cichemId}: get_exposure_use_by_cichem_id
+# Shared operation settings. Per-operation settings below override these.
+# file groups wrappers in one R file; omit it for one file per function.
+
+# docs can set title, description, return, parameters, examples, tags and lifecycle.
+defaults:
+  file: R/exposure.R
+  docs:
+    tags:
+      family: Exposure endpoints
+operations:
+  GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-emission-summary. Leave NULL to omit the query parameter."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-emission-summary, cipher-prod-vol. Leave NULL to omit the query parameter."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /exposure/emission/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-emission-summary. Leave NULL to omit the query parameter."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of compact."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "compact"}
+  GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of compact."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "compact"}
+  GET /exposure/intake/predictions:
+    parameters:
+      query projection: {"name": "projection", "description": "Response view. Choose one of seem3-consensus-histo."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"projection": "seem3-consensus-histo"}
+  GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, seem3-consensus-path-tiles."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /exposure/intake/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/media:
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+  GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-smpl-smry-plot. Leave NULL to omit the query parameter."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /exposure/media/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of detail, cipher-grp-pop-by-source, cipher-grp-pop-by-country. Leave NULL to omit the query parameter."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "detail"}
+  GET /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/functional/collected/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/list-presence/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/product/category/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/product/composition/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+  GET /exposure/use/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+# Fixed helper calls for offline request tests.
+response_fixture: {ok: true}
+contracts:
+  get_exposure_emission_predicted_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /exposure/emission/predicted/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_emission_production_use_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /exposure/emission/production-use/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_emission_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /exposure/emission/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_intake_inferences_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "compact"}
+    request:
+      method: GET
+      path: /exposure/intake/inferences/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "compact"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_intake_pathways_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "compact"}
+    request:
+      method: GET
+      path: /exposure/intake/pathways/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "compact"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_intake_predictions:
+    inputs: {"projection": "seem3-consensus-histo"}
+    request:
+      method: GET
+      path: /exposure/intake/predictions
+      path_params: []
+      query: {"projection": "seem3-consensus-histo"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_intake_predictions_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /exposure/intake/predictions/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_intake_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/intake/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_media:
+    inputs: []
+    request:
+      method: GET
+      path: /exposure/media
+      path_params: []
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_media_sample_summary_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /exposure/media/sample-summary/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_media_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/media/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_media_study_detections_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "detail"}
+    request:
+      method: GET
+      path: /exposure/media/study-detections/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "detail"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_cdr_consumer_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_cdr_consumer_summary_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_cdr_industrial_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_cdr_industrial_summary_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_functional_collected_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/functional/collected/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_functional_predicted_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_list_presence_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/list-presence/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_product_category_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/product/category/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_product_composition_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/product/composition/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_use_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/use/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}

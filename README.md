@@ -1,0 +1,244 @@
+# scytale
+
+Use the unofficial UL Chemical Insights CIPHER client to look up chemicals,
+query a remote DuckDB database or download a versioned release for offline
+analysis. The public requests observed in December 2026 required no key.
+
+From the project root, install the package and its dependencies with
+`pak::local_install(".")`. The generated client runs without specmill.
+For `cipher_connect()` and `cipher_lookup()`, install the optional database packages with
+`install.packages(c("DBI", "duckdb"))`. API calls and file downloads work
+without them.
+
+## Look up a chemical
+
+Search by CAS RN. Review the matches before choosing an identifier, since
+even an exact query can return multiple records.
+
+```r
+library(scytale)
+
+hits <- get_chemical_search_equal(query = "80-05-7", projection = "standard")
+vapply(hits$data, function(x) x$preferredName, character(1))
+
+# Select the bisphenol A record by its full CIPHER identifier.
+ids <- vapply(hits$data, function(x) x$cichemId, character(1))
+id <- "CICHEM000201822"
+stopifnot(id %in% ids)
+details <- get_chemical_details_by_cichem_id(cichem_id = id, projection = "full")
+samples <- get_exposure_media_sample_summary_by_cichem_id(id, projection = "detail")
+length(samples)
+```
+
+### Preferred names and synonyms
+
+Search results include `preferredName`. The identifiers endpoint's
+`synonyms` projection also returns alternate CAS numbers. Select the
+`synonym` records to keep just the names.
+
+```r
+library(scytale)
+
+hits <- get_chemical_search_equal("80-05-7", "standard")$data
+match_bpa <- Filter(function(x) x$cichemId == "CICHEM000201822", hits)
+stopifnot(length(match_bpa) == 1L)
+bpa <- match_bpa[[1]]
+identifiers <- get_chemical_identifiers_by_cichem_id(bpa$cichemId, "synonyms")
+names_only <- Filter(function(x) x$typeName == "synonym", identifiers)
+synonyms <- unique(vapply(names_only, function(x) x$value, character(1)))
+list(preferred_name = bpa$preferredName, synonyms = head(synonyms))
+```
+
+For bulk chemistry work, the [platform release notes](https://ndownloader.figshare.com/files/72704566)
+describe CICHEM as UL's chemical identity and structure database. Its
+`platform/cichem_views` snapshot ships as a ZIP. The 2026 Q4 revision 1
+download is 1.23 GB and extracts to 4.44 GB. The API example above needs
+no database download.
+
+JSON results are nested lists. The structure image endpoint returns raw PNG
+bytes. Pass plain text for path arguments. Use the function's help page to
+see the observed projections. For example, `?get_chemical_search_equal`
+lists `standard` and `full`. To inspect a request offline, turn on
+`scytale_dry_run(TRUE)` and call the wrapper. Restore normal API calls
+with `scytale_dry_run(FALSE)`. This setting only affects CIPHER wrappers.
+
+The [endpoint reference](schema/NOTES.md) covers the six endpoint families,
+sample requests, known projection errors and the routes excluded from the
+contract. Responses, access requirements and rate limits may change.
+
+## Resolve names and identifiers offline
+
+Use `cipher_lookup()` with a local CICHEM database to search preferred names,
+systematic names, synonyms, CAS RNs, DTXSIDs, InChIKeys and CICHEM IDs.
+If you already have the extracted file, set `path` to it and skip the
+download. Otherwise, allow about 5.7 GB for the archive and extraction.
+
+```r
+library(scytale)
+
+# One-time download
+path <- cipher_download("platform/cichem_views", "~/cipher-data", version = 1)
+
+# No network access needed from here
+hits <- cipher_lookup(
+  c("Bisphenol A", "BPA", "80-05-7", "DTXSID7020182", "IISBACLAFKSPIT-UHFFFAOYSA-N"),
+  path = path
+)
+hits[c("query", "matched_by", "cichem_id", "preferred_name")]
+head(hits$synonyms[[1]])
+```
+
+Matching is exact and ignores case and surrounding whitespace. Each matching
+chemical gets one row per input position. Check `query_index` for repeated
+inputs and gaps from unmatched terms. The `cas_rns`, `dtxsids` and `synonyms`
+list columns keep multiple active values together. The lookup joins the
+compounds and identifiers tables on `chemical_id` in both tables.
+
+For repeated queries, reuse a connection. Set `type` to restrict the search.
+Inactive CAS RNs and DTXSIDs are excluded by default. Including them can turn
+a single match into several, so inspect `matched_by` before selecting one.
+
+```r
+con <- cipher_connect(path = path)
+tryCatch(
+  cipher_lookup("50-00-0", con = con, type = "casrn", include_inactive = TRUE)[
+    c("matched_by", "cichem_id", "preferred_name")
+  ],
+  finally = DBI::dbDisconnect(con)
+)
+```
+
+## Find a database and check its size
+
+`cipher_databases()` fetches only public Figshare metadata. It covers the
+[quarterly platform article](https://api.figshare.com/v2/articles/35297437)
+and [six standalone source articles](schema/DATA-ACCESS.md). For example,
+`platform/ciexpo_media` contains summaries, while `source/ciexpo_media`
+includes individual measurements. A source file can be several gigabytes.
+
+```r
+library(scytale)
+
+catalog <- cipher_databases()
+catalog$MiB <- round(catalog$bytes / 1024^2, 1)
+catalog[c("dataset", "MiB", "version", "article_id", "file_id")]
+
+# All ten ZIPs in one specific quarterly release
+platform <- cipher_databases("platform", version = 1)
+platform[c("dataset", "filename", "bytes")]
+
+# Inspect the 5.36 GB source article without transferring the database
+cipher_databases("source/ciexpo_media", version = 2)
+```
+
+Use one exact dataset key to download. Pin the Figshare **article version**,
+which can differ from the version in the filename. Omitting `version` selects
+the latest version of that article. Record the catalog row with the file ID,
+MD5 and versioned article URL for reproducibility. Check the license and
+citation for each publication.
+
+## Query a remote source
+
+Pass a `source/` key to `cipher_connect()`. DuckDB uses its
+[httpfs extension](https://duckdb.org/docs/lts/core_extensions/httpfs/https)
+to read the required blocks over HTTPS. The first query may install the
+extension. A wide scan can still transfer much of the file. For whole-file
+checksum verification or repeated scans, use `cipher_download()`.
+
+```r
+library(scytale)
+
+con <- cipher_connect("source/ciexpo_media", version = 2)
+tryCatch(
+  DBI::dbGetQuery(con, "
+    SELECT DISTINCT cichem_id, preferred_name, dtxsid
+    FROM ciexpo_media.chemicals
+    WHERE cichem_id = ?
+  ", params = list("CICHEM000201822")),
+  finally = DBI::dbDisconnect(con)
+)
+```
+
+Both connection modes attach the database read-only as `src` and select it
+as the current database. Use `schema.table` or `src.schema.table` in SQL.
+With dplyr and dbplyr installed, use
+`dplyr::tbl(con, dbplyr::in_schema("ciexpo_media", "chemicals"))` while the
+connection is open. CIEXPO-Media's `reported_chemical_name` is the name a
+source reported for a record. Use the identifiers API for curated synonyms.
+
+## Download and open one file
+
+This example transfers about 10 MB and extracts a 28 MB database. Choose a
+directory with space for both. Replace `tempdir()` with a persistent folder
+such as `"~/cipher-data"` to keep the file across R sessions.
+
+```r
+library(scytale)
+
+dest <- file.path(tempdir(), "cipher-data")
+path <- cipher_download("platform/ciexpo_emission", dest, version = 1)
+path
+
+con <- cipher_connect(path = path)
+tryCatch(
+  DBI::dbGetQuery(con, "SELECT release_version, revision FROM main._release"),
+  finally = DBI::dbDisconnect(con)
+)
+```
+
+Standalone databases use the same function. This separate example downloads
+the 31 MB CITK file without a ZIP step.
+
+```r
+citk <- scytale::cipher_download("source/citk", tempdir(), version = 1)
+file.info(citk)$size
+```
+
+Each call resolves just the selected article. Transfers stream to disk.
+The downloader checks the size, available Figshare MD5, DuckDB signature
+and any enclosed SHA-256. It accepts a flat ZIP containing the expected
+database and an optional matching checksum file. After verification it
+discards the ZIP and publishes the directory under the destination.
+
+Repeat calls refresh metadata and verify the local checksum before reusing
+the file. Keep the checksum files alongside the database. If the local copy
+changes, the downloader stops and preserves it. Move the directory aside
+or use another destination to get a fresh copy. For offline work, pass the
+saved path directly to `cipher_connect(path = path)`. This skips Figshare
+metadata requests.
+
+## Maintain the client
+
+The [schema provenance](schema/README.md) records the unofficial OpenAPI
+3.1 input for 65 successful operations among 83 observed routes. Generation
+uses the pinned local copy. The other 18 routes have no wrappers.
+
+Install the reviewed generator for development. This checkout was verified
+with specmill 0.5.2 and roxygen2 8.1.1.
+
+```r
+remotes::install_github("seanthimons/specmill@5d303ee848b9e700053b33ae6dd1ae174accf378")
+```
+
+Run the following from the project root. Review the plan before applying.
+
+```sh
+Rscript dev/generate.R --plan
+Rscript dev/generate.R
+Rscript dev/generate.R --check
+Rscript -e 'testthat::test_local(stop_on_failure = TRUE)'
+R CMD build .
+R CMD check --no-manual scytale_*.tar.gz
+```
+
+Edit service selection, names, parameter help and fixed request examples in
+`apis/`. The maintenance command checks the schema hash and calls
+`specmill::generate_client()` for wrappers, documentation and request tests.
+Check mode also verifies implementation and contract coverage. Keep
+`.specmill/` under version control. Use `dev/init.R` only to replay the initial
+scaffold in a fresh directory.
+
+The package owns the HTTP helper and session controls. Figshare and DuckDB
+code lives in `R/figshare.R`, `R/download.R`, `R/connect.R` and `R/lookup.R`. Tests use
+reduced public metadata and small local fixtures. Routine tests make no
+live requests.

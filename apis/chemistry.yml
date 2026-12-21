@@ -1,0 +1,233 @@
+id: chemistry
+# Local schema files; patterns are file globs, exclude matches basenames by regex.
+# All paths resolve from the package root.
+schemas:
+  files:
+  - schema/openapi.json
+  patterns: []
+  exclude: []
+# An operation must pass methods AND include AND not match exclude (path regexes).
+# Keep only GET and POST below to omit PUT/PATCH/DELETE wrappers.
+# Leave their include/name entries in place; regeneration removes unchanged owned output.
+# An empty include selects nothing; remove include to allow every matching operation.
+selection:
+  methods:
+  - GET
+  - POST
+  exclude: []
+  include:
+  - GET /chemical/details/search/by-cichem-id/{cichemId}
+  - GET /chemical/details/search/by-cicomp-id/{cicompId}
+  - GET /chemical/identifier-types
+  - GET /chemical/identifiers/search/by-cichem-id/{cichemId}
+  - GET /chemical/image/by-cichem-id/{cichemId}
+  - GET /chemical/properties/search/by-cichem-id/{cichemId}
+  - GET /chemical/qc-level
+  - GET /chemical/search/contain/{query}
+  - GET /chemical/search/equal/{query}
+  - GET /chemical/search/start-with/{query}
+# Edit the public R function names here; keys stay METHOD /original/path.
+names:
+  GET /chemical/details/search/by-cichem-id/{cichemId}: get_chemical_details_by_cichem_id
+  GET /chemical/details/search/by-cicomp-id/{cicompId}: get_chemical_details_by_cicomp_id
+  GET /chemical/identifier-types: get_chemical_identifier_types
+  GET /chemical/identifiers/search/by-cichem-id/{cichemId}: get_chemical_identifiers_by_cichem_id
+  GET /chemical/image/by-cichem-id/{cichemId}: get_chemical_image_by_cichem_id
+  GET /chemical/properties/search/by-cichem-id/{cichemId}: get_chemical_properties_by_cichem_id
+  GET /chemical/qc-level: get_chemical_qc_level
+  GET /chemical/search/contain/{query}: get_chemical_search_contain
+  GET /chemical/search/equal/{query}: get_chemical_search_equal
+  GET /chemical/search/start-with/{query}: get_chemical_search_start_with
+# Shared operation settings. Per-operation settings below override these.
+# file groups wrappers in one R file; omit it for one file per function.
+
+# docs can set title, description, return, parameters, examples, tags and lifecycle.
+defaults:
+  file: R/chemistry.R
+  docs:
+    tags:
+      family: Chemistry endpoints
+operations:
+  GET /chemical/details/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "standard"}
+  GET /chemical/details/search/by-cicomp-id/{cicompId}:
+    parameters:
+      path cicompId: {"name": "cicomp_id", "description": "Compound ID from chemical details with the CICOMP prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cicomp_id": "CICOMP000001826", "projection": "standard"}
+  GET /chemical/identifier-types:
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+  GET /chemical/identifiers/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of header, synonyms, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "header"}
+  GET /chemical/image/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query type: {"name": "type", "description": "Image format. Use png."}
+    docs:
+      return: PNG image bytes as a raw vector.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "type": "png"}
+  GET /chemical/properties/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-chem-props."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-chem-props"}
+  GET /chemical/qc-level:
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+  GET /chemical/search/contain/{query}:
+    parameters:
+      path query: {"name": "query", "description": "Chemical name or identifier, supplied as plain text."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"query": "80-05-7", "projection": "standard"}
+  GET /chemical/search/equal/{query}:
+    parameters:
+      path query: {"name": "query", "description": "Chemical name or identifier, supplied as plain text."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"query": "80-05-7", "projection": "standard"}
+  GET /chemical/search/start-with/{query}:
+    parameters:
+      path query: {"name": "query", "description": "Chemical name or identifier, supplied as plain text."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard, full."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"query": "80-05-7", "projection": "standard"}
+# Fixed helper calls for offline request tests.
+response_fixture: {ok: true}
+contracts:
+  get_chemical_details_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "standard"}
+    request:
+      method: GET
+      path: /chemical/details/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_details_by_cicomp_id:
+    inputs: {"cicomp_id": "CICOMP000001826", "projection": "standard"}
+    request:
+      method: GET
+      path: /chemical/details/search/by-cicomp-id/{cicompId}
+      path_params: {"cicompId": "CICOMP000001826"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_identifier_types:
+    inputs: []
+    request:
+      method: GET
+      path: /chemical/identifier-types
+      path_params: []
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_identifiers_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "header"}
+    request:
+      method: GET
+      path: /chemical/identifiers/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "header"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_image_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "type": "png"}
+    request:
+      method: GET
+      path: /chemical/image/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"type": "png"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_properties_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-chem-props"}
+    request:
+      method: GET
+      path: /chemical/properties/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-chem-props"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_qc_level:
+    inputs: []
+    request:
+      method: GET
+      path: /chemical/qc-level
+      path_params: []
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_search_contain:
+    inputs: {"query": "80-05-7", "projection": "standard"}
+    request:
+      method: GET
+      path: /chemical/search/contain/{query}
+      path_params: {"query": "80-05-7"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_search_equal:
+    inputs: {"query": "80-05-7", "projection": "standard"}
+    request:
+      method: GET
+      path: /chemical/search/equal/{query}
+      path_params: {"query": "80-05-7"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_chemical_search_start_with:
+    inputs: {"query": "80-05-7", "projection": "standard"}
+    request:
+      method: GET
+      path: /chemical/search/start-with/{query}
+      path_params: {"query": "80-05-7"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}

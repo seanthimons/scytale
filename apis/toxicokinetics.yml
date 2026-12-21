@@ -1,0 +1,158 @@
+id: toxicokinetics
+# Local schema files; patterns are file globs, exclude matches basenames by regex.
+# All paths resolve from the package root.
+schemas:
+  files:
+  - schema/openapi.json
+  patterns: []
+  exclude: []
+# An operation must pass methods AND include AND not match exclude (path regexes).
+# Keep only GET and POST below to omit PUT/PATCH/DELETE wrappers.
+# Leave their include/name entries in place; regeneration removes unchanged owned output.
+# An empty include selects nothing; remove include to allow every matching operation.
+selection:
+  methods:
+  - GET
+  - POST
+  exclude: []
+  include:
+  - GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}
+  - GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}
+  - GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}
+  - GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}
+  - GET /exposure/ivive/search/by-cichem-id/{cichemId}
+  - GET /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}
+# Edit the public R function names here; keys stay METHOD /original/path.
+names:
+  GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}: get_exposure_ivive_chemicals_by_cichem_id
+  GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}: get_exposure_ivive_httk_by_cichem_id
+  GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}: get_exposure_ivive_invitrotk_by_cichem_id
+  GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}: get_exposure_ivive_invivo_by_cichem_id
+  GET /exposure/ivive/search/by-cichem-id/{cichemId}: get_exposure_ivive_by_cichem_id
+  GET /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}: get_exposure_ivive_tk_exec_summary_by_cichem_id
+# Shared operation settings. Per-operation settings below override these.
+# file groups wrappers in one R file; omit it for one file per function.
+
+# docs can set title, description, return, parameters, examples, tags and lifecycle.
+defaults:
+  file: R/toxicokinetics.R
+  docs:
+    tags:
+      family: Toxicokinetics endpoints
+operations:
+  GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of cipher-ivive-chemicals."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "cipher-ivive-chemicals"}
+  GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "standard"}
+  GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "standard"}
+  GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "standard"}
+  GET /exposure/ivive/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+      query projection: {"name": "projection", "description": "Response view. Choose one of standard."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822", "projection": "standard"}
+  GET /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}:
+    parameters:
+      path cichemId: {"name": "cichem_id", "description": "Chemical Insights chemical identifier with the CICHEM prefix."}
+    docs:
+      return: The decoded JSON response as nested R lists, or NULL for an empty body.
+      examples:
+      - {"cichem_id": "CICHEM000201822"}
+# Fixed helper calls for offline request tests.
+response_fixture: {ok: true}
+contracts:
+  get_exposure_ivive_chemicals_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "cipher-ivive-chemicals"}
+    request:
+      method: GET
+      path: /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "cipher-ivive-chemicals"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_ivive_httk_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "standard"}
+    request:
+      method: GET
+      path: /exposure/ivive/httk/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_ivive_invitrotk_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "standard"}
+    request:
+      method: GET
+      path: /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_ivive_invivo_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "standard"}
+    request:
+      method: GET
+      path: /exposure/ivive/invivo/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_ivive_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822", "projection": "standard"}
+    request:
+      method: GET
+      path: /exposure/ivive/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: {"projection": "standard"}
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}
+  get_exposure_ivive_tk_exec_summary_by_cichem_id:
+    inputs: {"cichem_id": "CICHEM000201822"}
+    request:
+      method: GET
+      path: /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}
+      path_params: {"cichemId": "CICHEM000201822"}
+      query: []
+      body: null
+      request_controls: {timeout: 30, max_retries: 0, retry_writes: false, throttle: {capacity: 5, fill_time_s: 1}}
+      server: {url: https://api.chemicalinsights.ul.org}
+    result: {ok: true}

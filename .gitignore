@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+.env
+*.Rcheck/
+*.tar.gz
+*.duckdb*
+*.zip
+*.part
+.cipher-*/
+cipher-*/
