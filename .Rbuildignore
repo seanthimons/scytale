@@ -10,3 +10,6 @@
 ^\.Renviron$
 ^\.env$
 ^\.github$
+^\.gitleaks\.toml$
+^_pkgdown\.yml$
+^docs$

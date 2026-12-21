@@ -1,0 +1,17 @@
+name: Add to project
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    if: vars.ADD_TO_TOOLING_PROJECT == 'true'
+    uses: seanthimons/baseline/.github/workflows/add-to-project.yaml@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1
+    with:
+      project-url: https://github.com/users/seanthimons/projects/4
+    secrets:
+      ADD_TO_PROJECT_PAT: ${{ secrets.ADD_TO_PROJECT_PAT }}

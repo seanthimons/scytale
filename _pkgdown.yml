@@ -1,0 +1,34 @@
+url: https://seanthimons.github.io/scytale/
+template:
+  bootstrap: 5
+
+reference:
+- title: Chemical lookup and databases
+  contents:
+  - cipher_lookup
+  - cipher_databases
+  - cipher_check_updates
+  - cipher_download
+  - cipher_connect
+- title: Chemistry
+  contents:
+  - has_concept("Chemistry endpoints")
+- title: Collections
+  contents:
+  - has_concept("Collections endpoints")
+- title: Exposure
+  contents:
+  - has_concept("Exposure endpoints")
+- title: Hazard
+  contents:
+  - has_concept("Hazard endpoints")
+- title: Targeted assays
+  contents:
+  - has_concept("Targeted assays endpoints")
+- title: Toxicokinetics
+  contents:
+  - has_concept("Toxicokinetics endpoints")
+- title: Request controls
+  contents:
+  - scytale_dry_run
+  - scytale_run_verbose

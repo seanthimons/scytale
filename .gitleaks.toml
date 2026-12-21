@@ -1,0 +1,12 @@
+title = "Scytale secret scanning"
+
+[extend]
+useDefault = true
+
+# Specmill records these four source fingerprints as 64 lowercase hex digits.
+[[allowlists]]
+description = "Specmill input hashes for the API helpers and OpenAPI schema"
+condition = "AND"
+paths = ['''^\.specmill/manifest\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"(R/api_(options|request|validation)\.R|schema/openapi\.json)": "[a-f0-9]{64}",?$''']

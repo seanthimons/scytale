@@ -1,0 +1,20 @@
+name: Update baseline pins
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: track-release-pr-baseline
+  cancel-in-progress: false
+
+jobs:
+  track:
+    uses: seanthimons/baseline/.github/workflows/track-release-pr.yaml@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1
+    with:
+      upstream: seanthimons/baseline
+      pin-type: workflow-sha
+    secrets:
+      BUMP_PAT: ${{ secrets.BUMP_PAT }}

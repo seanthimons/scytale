@@ -1,0 +1,26 @@
+name: Test coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-coverage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    name: Coverage
+    permissions:
+      contents: read
+      id-token: write
+    uses: seanthimons/baseline/.github/workflows/test-coverage.yaml@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1
+    with:
+      codecov: false
+      quarto: false

@@ -1,0 +1,37 @@
+name: Check generated client
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: specmill-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Verify wrappers, documentation and request tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      R_PROFILE_USER: /dev/null
+      RENV_CONFIG_AUTOLOADER_ENABLED: "false"
+      RENV_CONFIG_PAK_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: seanthimons/baseline/.github/actions/r-setup@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1
+        env:
+          GITHUB_PAT: ${{ github.token }}
+        with:
+          extra-packages: any::pak
+      - run: Rscript dev/ci-specmill.R
+        env:
+          GITHUB_PAT: ${{ github.token }}

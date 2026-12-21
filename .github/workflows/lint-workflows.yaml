@@ -1,0 +1,19 @@
+name: Lint workflows
+
+on:
+  push:
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-workflows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint workflows
+    uses: seanthimons/baseline/.github/workflows/lint-workflows.yaml@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1

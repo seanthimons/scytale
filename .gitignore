@@ -11,3 +11,4 @@
 *.part
 .cipher-*/
 cipher-*/
+/docs/

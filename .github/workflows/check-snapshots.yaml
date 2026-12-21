@@ -2,7 +2,7 @@ name: Check CIPHER snapshots
 
 on:
   schedule:
-    - cron: "23 7 * * 1" # Mondays at 07:23 UTC
+    - cron: "23 7 1 * *" # First of each month at 07:23 UTC
   workflow_dispatch:
 
 permissions:

@@ -62,7 +62,7 @@ lists `standard` and `full`. To inspect a request offline, turn on
 `scytale_dry_run(TRUE)` and call the wrapper. Restore normal API calls
 with `scytale_dry_run(FALSE)`. This setting only affects CIPHER wrappers.
 
-The [endpoint reference](schema/NOTES.md) covers the six endpoint families,
+The [endpoint reference](https://github.com/seanthimons/scytale/blob/main/schema/NOTES.md) covers the six endpoint families,
 sample requests, known projection errors and the routes excluded from the
 contract. Responses, access requirements and rate limits may change.
 
@@ -112,7 +112,7 @@ tryCatch(
 
 `cipher_databases()` fetches only public Figshare metadata. It covers the
 [quarterly platform article](https://api.figshare.com/v2/articles/35297437)
-and [six standalone source articles](schema/DATA-ACCESS.md). For example,
+and [six standalone source articles](https://github.com/seanthimons/scytale/blob/main/schema/DATA-ACCESS.md). For example,
 `platform/ciexpo_media` contains summaries, while `source/ciexpo_media`
 includes individual measurements. A source file can be several gigabytes.
 
@@ -164,8 +164,8 @@ To fetch a specific update, pass that row's `dataset` and `version` to
 `cipher_download()`. Earlier snapshots stay in place.
 
 The [snapshot workflow](https://github.com/seanthimons/scytale/actions/workflows/check-snapshots.yaml)
-checks the platform article every Monday at 07:23 UTC. You can also run it
-manually from GitHub Actions on `main`. It compares against version 1 and
+checks the platform article on the first of each month at 07:23 UTC. You can
+also run it manually from GitHub Actions on `main`. It compares against version 1 and
 opens one issue listing previously unreported snapshots, including revisions
 and new datasets. It checks both open and closed reports, so closing an issue
 acknowledges those snapshots. The workflow downloads no databases.
@@ -242,7 +242,7 @@ metadata requests.
 
 ## Maintain the client
 
-The [schema provenance](schema/README.md) records the unofficial OpenAPI
+The [schema provenance](https://github.com/seanthimons/scytale/blob/main/schema/README.md) records the unofficial OpenAPI
 3.1 input for 65 successful operations among 83 observed routes. Generation
 uses the pinned local copy. The other 18 routes have no wrappers.
 
