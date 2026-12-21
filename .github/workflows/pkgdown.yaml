@@ -20,10 +20,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  preview:
-    name: Build downloadable site
-    if: ${{ !inputs.deploy }}
-    runs-on: ubuntu-latest
+  build:
+    name: Build site
+    if: ${{ !inputs.deploy || github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       R_PROFILE_USER: /dev/null
@@ -33,24 +33,42 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: seanthimons/baseline/.github/actions/r-setup@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1
+      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         env:
           GITHUB_PAT: ${{ github.token }}
         with:
-          extra-packages: any::pkgdown, local::.
+          # The guides use fixtures. Skip Suggests, including DuckDB.
+          packages: any::pkgdown, local::.
+          dependencies: '"hard"'
           needs: website
       - run: Rscript dev/build-site.R
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.deploy }}
         with:
           name: scytale-pkgdown
           path: docs
           if-no-files-found: error
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: inputs.deploy
+        with:
+          path: docs
 
   deploy:
     name: Publish site
+    needs: build
     if: inputs.deploy && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
-      contents: read
       pages: write
       id-token: write
-    uses: seanthimons/baseline/.github/workflows/pkgdown.yaml@0361db90d5b630dc8d204fb83cc5d17b8925a348 # v2.3.1
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment

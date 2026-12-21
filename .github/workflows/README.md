@@ -13,6 +13,10 @@ To recreate it locally, install the checkout and pkgdown, then run
 offline search index. The guides use recorded metadata and a dry run, so
 building the examples requires no CIPHER or Figshare access.
 
+Both the preview and Pages jobs use the same site build. It installs pkgdown,
+scytale and their required dependencies. DuckDB stays optional. If a guide
+needs another package at build time, list it in `Config/Needs/website`.
+
 The homepage examples come from CICHEM 2026 Q4 revision 1. The three SVGs
 in `pkgdown/assets/structures/` were drawn with RDKit from the matching
 `smiles` values in `cichem_views.mv_chemical_compounds`. When updating them,
