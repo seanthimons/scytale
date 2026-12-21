@@ -1,9 +1,51 @@
 url: https://seanthimons.github.io/scytale/
 template:
   bootstrap: 5
+  bslib:
+    primary: "#006e63"
+    body-color: "#223e49"
+    headings-color: "#102f3c"
+    code-color: "#006e63"
+    link-color: "#006e63"
+
+home:
+  title: Explore CIPHER data in R
+  description: Find chemical identities, query exposure data and work with versioned DuckDB snapshots from UL Chemical Insights.
+  sidebar: false
+
+navbar:
+  structure:
+    left: [intro, guides, reference]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/getting-started.html
+    guides:
+      text: Guides
+      menu:
+      - text: Look up chemical identities
+        href: articles/chemical-identity.html
+      - text: Query DuckDB databases
+        href: articles/duckdb.html
+      - text: Choose a dataset and track updates
+        href: articles/snapshots.html
+    github:
+      icon: fab fa-github
+      href: https://github.com/seanthimons/scytale
+      aria-label: GitHub repository
+
+articles:
+- title: Working with CIPHER
+  contents:
+  - articles/getting-started
+  - articles/chemical-identity
+  - articles/duckdb
+  - articles/snapshots
 
 reference:
 - title: Chemical lookup and databases
+  desc: Find names and identifiers, discover releases and connect to DuckDB.
   contents:
   - cipher_lookup
   - cipher_databases
@@ -11,21 +53,27 @@ reference:
   - cipher_download
   - cipher_connect
 - title: Chemistry
+  desc: Search by name or identifier, then inspect structures, properties and synonyms.
   contents:
   - has_concept("Chemistry endpoints")
 - title: Collections
+  desc: Explore groups of chemicals and their membership.
   contents:
   - has_concept("Collections endpoints")
 - title: Exposure
+  desc: Retrieve summaries of media samples, product uses, emissions and intake.
   contents:
   - has_concept("Exposure endpoints")
 - title: Hazard
+  desc: Find assessments, model predictions, in vivo studies and profiling results.
   contents:
   - has_concept("Hazard endpoints")
 - title: Targeted assays
+  desc: Review bioactivity summaries and assay results for individual chemicals.
   contents:
   - has_concept("Targeted assays endpoints")
 - title: Toxicokinetics
+  desc: Explore in vitro and in vivo data and toxicokinetic estimates.
   contents:
   - has_concept("Toxicokinetics endpoints")
 - title: Request controls

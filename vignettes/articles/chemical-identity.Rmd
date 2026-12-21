@@ -1,0 +1,90 @@
+---
+title: "Look up chemical identities"
+description: "Match names, synonyms, CAS RNs, DTXSIDs, InChIKeys and CICHEM IDs online or from a local CICHEM snapshot."
+---
+
+For one chemical, use CIPHER to retrieve a preferred name and synonyms.
+For a list of identifiers, run `cipher_lookup()` against a downloaded
+CICHEM database. The snapshot keeps your input list on your machine.
+
+## Find synonyms online
+
+Search by CAS RN and select the intended CICHEM record. The identifiers
+endpoint also returns alternate registry numbers. Filter by `typeName`
+to keep only synonyms.
+
+```r
+library(scytale)
+
+hits <- get_chemical_search_equal("80-05-7", "standard")$data
+bpa <- Filter(function(x) x$cichemId == "CICHEM000201822", hits)
+stopifnot(length(bpa) == 1L)
+record <- bpa[[1]]
+
+ids <- get_chemical_identifiers_by_cichem_id(record$cichemId, "synonyms")
+names_only <- Filter(function(x) x$typeName == "synonym", ids)
+synonyms <- unique(vapply(names_only, function(x) x$value, character(1)))
+list(preferred_name = record$preferredName, synonyms = head(synonyms))
+```
+
+## Set up CICHEM once
+
+The [2026 Q4 snapshot](https://doi.org/10.60752/102376.35297437.v1) requires
+a **1.23 GB download** and occupies **4.44 GB** after extraction. Allow at
+least 5.7 GB for both files during setup. If you have the extracted database,
+skip the download and assign its path to `db`.
+
+```r
+install.packages(c("DBI", "duckdb"))
+library(scytale)
+
+db <- cipher_download("platform/cichem_views", "~/cipher-data", version = 1)
+db
+```
+
+Save the path for future R sessions. Calling `cipher_download()` again
+refreshes metadata and verifies the file before reusing it. Passing the path
+directly to `cipher_lookup()` works offline.
+
+## Match a list of identifiers
+
+```r
+queries <- c("80-05-7", "Paracetamol", "DTXSID0020232")
+hits <- cipher_lookup(queries, path = db)
+hits[c("query", "matched_by", "preferred_name", "cichem_id")]
+```
+
+These three inputs match the following records in 2026 Q4 revision 1.
+
+| Query | Matched by | Preferred name | CICHEM ID |
+| --- | --- | --- | --- |
+| 80-05-7 | CAS RN | Bisphenol A | CICHEM000201822 |
+| Paracetamol | Synonym | Acetaminophen | CICHEM000200063 |
+| DTXSID0020232 | DTXSID | Caffeine | CICHEM000202325 |
+
+The default search also accepts preferred names, systematic names,
+InChIKeys and CICHEM IDs. Matching ignores case and surrounding spaces.
+Use `type = "casrn"` or another [specific match type](../reference/cipher_lookup.html)
+when the input column has a known identifier format.
+
+## Review unmatched or ambiguous results
+
+One input can match multiple chemicals. Each result carries the original
+position in `query_index`, even when a query is repeated. Use those positions
+to find missing or ambiguous matches before joining results to your data.
+
+```r
+counts <- tabulate(hits$query_index, nbins = length(queries))
+queries[counts == 0]
+queries[counts > 1]
+
+bpa <- hits[hits$cichem_id == "CICHEM000201822", ]
+head(bpa$synonyms[[1]])
+bpa$cas_rns[[1]]
+bpa$dtxsids[[1]]
+```
+
+By default, scytale matches active identifiers. Use
+`include_inactive = TRUE` to investigate retired identifiers. The output
+lists still contain only active values. For repeated batches, open a
+[read-only connection](duckdb.html) once and pass it as `con`.

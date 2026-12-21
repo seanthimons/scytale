@@ -1,0 +1,84 @@
+---
+title: "Get started with scytale"
+description: "Install scytale, find bisphenol A by CAS number and use its CICHEM ID to retrieve exposure summaries."
+---
+
+Find a chemical by CAS Registry Number, confirm the matching record and
+use its CICHEM ID to request exposure data. This example uses the live
+[CIPHER platform](https://apps.chemicalinsights.ul.org/cipher/) and needs
+no database download.
+
+## Install the package
+
+With access to the private GitHub repository, install scytale in R 4.1 or
+later. If you already have a checkout, run `pak::local_install(".")`
+from its root instead of the GitHub install command.
+
+```r
+install.packages("pak")
+pak::pkg_install("seanthimons/scytale")
+library(scytale)
+```
+
+The public endpoints worked without a key when the API was recorded in
+December 2026. This client is unofficial. Access requirements and response
+fields can change.
+
+## Find bisphenol A
+
+Pass the CAS RN as a string so its hyphens stay intact. The
+`projection` argument controls the fields the endpoint returns.
+`"standard"` includes the preferred name and CIPHER identifier.
+
+```r
+library(scytale)
+
+result <- get_chemical_search_equal("80-05-7", projection = "standard")
+matches <- data.frame(
+  name = vapply(result$data, function(x) x$preferredName, character(1)),
+  id = vapply(result$data, function(x) x$cichemId, character(1))
+)
+matches
+```
+
+Even an exact query can return several records. For this example, confirm
+that the results include the bisphenol A record `CICHEM000201822`.
+Keep the prefix and leading zeros when passing an ID to another function.
+
+## Follow the identifier
+
+```r
+id <- "CICHEM000201822"
+stopifnot(id %in% matches$id)
+
+details <- get_chemical_details_by_cichem_id(id, projection = "full")
+names(details)
+
+samples <- get_exposure_media_sample_summary_by_cichem_id(
+  id, projection = "detail"
+)
+str(head(samples, 1), max.level = 2)
+```
+
+These are summaries. For individual measurements, use the
+[remote CIEXPO-Media database](duckdb.html).
+
+## Check a request offline
+
+Each endpoint has a reference page with its accepted projections.
+Use `scytale_dry_run()` to inspect the HTTP method and URL before sending
+a request. The example restores live requests even if validation fails.
+
+```{r}
+library(scytale)
+scytale_dry_run(TRUE)
+request <- tryCatch(
+  get_chemical_search_equal("80-05-7", "standard"),
+  finally = scytale_dry_run(FALSE)
+)
+request$url
+```
+
+Dry runs apply only to API wrappers. Figshare functions still make
+network requests. For local-only work, see
+[Look up chemical identities](chemical-identity.html).

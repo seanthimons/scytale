@@ -1,0 +1,90 @@
+---
+title: "Choose a dataset and track updates"
+description: "Compare the sizes of 16 Figshare files, select a version and check for new quarterly snapshots."
+---
+
+Use `platform/cichem_views` for chemical identities and synonyms.
+For sample measurements, choose `source/ciexpo_media`. Its quarterly
+counterpart, `platform/ciexpo_media`, contains summaries and study detections.
+
+## Compare download sizes
+
+The tables below use saved [Figshare metadata](https://api.figshare.com/v2/articles/35297437/versions/1)
+from December 2026. Sizes are decimal megabytes. ZIP sizes describe
+the download only. Extraction needs room for both the archive and the database.
+
+```{r catalog, include=FALSE}
+# Build from the same pinned articles that exercise the package's catalog parser.
+here <- dirname(knitr::current_input(dir = TRUE))
+articles <- jsonlite::read_json(file.path(
+  here, "..", "..", "tests", "testthat", "fixtures", "articles.json"
+))
+catalog <- httr2::with_mocked_responses(function(req) {
+  article <- articles[[basename(req$url)]]
+  stopifnot(!is.null(article))
+  httr2::response(
+    headers = list("content-type" = "application/json"),
+    body = charToRaw(jsonlite::toJSON(article, auto_unbox = TRUE, digits = NA))
+  )
+}, scytale::cipher_databases())
+size_table <- function(prefix) {
+  x <- catalog[startsWith(catalog$dataset, prefix), ]
+  x <- x[order(x$bytes), ]
+  knitr::kable(data.frame(
+    dataset = sprintf("`%s`", x$dataset),
+    version = sprintf("[v%d](%s)", x$version, x$article_url),
+    size = formatC(x$bytes / 1e6, format = "f", digits = 1, big.mark = ",")
+  ), col.names = c("Dataset", "Article version", "Download (MB)"),
+  align = c("l", "l", "r"), format = "pipe")
+}
+```
+
+### Quarterly ZIP archives
+
+```{r platform, echo=FALSE}
+size_table("platform/")
+```
+
+### Standalone databases
+
+```{r sources, echo=FALSE}
+size_table("source/")
+```
+
+## Pin a version
+
+Check today's catalog in R. This sends only metadata requests. Each row
+includes the file ID, download size in bytes, checksum when available and
+a versioned link to the article metadata.
+
+```r
+library(scytale)
+
+item <- cipher_databases("platform/cichem_views")
+item[c("dataset", "filename", "version", "bytes", "file_id", "md5")]
+```
+
+Use the Figshare **article version** to reproduce an analysis. A quarterly
+filename like `2026q4_r1` describes the data release and revision. Article
+versions can also change when only the publication metadata changes.
+Save the catalog row with your analysis and pass its version when
+[downloading or connecting](duckdb.html).
+
+## Check for a newer quarter
+
+Compare all local snapshots with the latest release. Point `dest_dir` at
+the parent folder used for downloads.
+
+```r
+updates <- cipher_check_updates(dest_dir = "~/cipher-data")
+updates[updates$update_available, c("dataset", "baseline", "latest", "version")]
+```
+
+The check reads filenames and metadata. A new quarter appears as
+`new_quarter`, a correction within the same quarter as `new_revision`.
+Missing local files appear as `not_downloaded`. To compare against a
+published version without a local copy, use `cipher_check_updates(version = 1)`.
+
+The repository's [monthly check](https://github.com/seanthimons/scytale/actions/workflows/check-snapshots.yaml)
+also compares against version 1 and opens an issue for newly observed
+snapshots. It leaves your local databases alone.

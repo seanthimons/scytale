@@ -8,6 +8,16 @@ preview need only the built-in GitHub token. Coverage stays in Actions.
 
 Pushes to main, pull requests and manual **pkgdown** runs build the
 `scytale-pkgdown` artifact. Unzip it and open `index.html` to preview the site.
+To recreate it locally, install the checkout and pkgdown, then run
+`Rscript dev/build-site.R` from the package root. The preview includes an
+offline search index. The guides use recorded metadata and a dry run, so
+building the examples requires no CIPHER or Figshare access.
+
+The homepage examples come from CICHEM 2026 Q4 revision 1. The three SVGs
+in `pkgdown/assets/structures/` were drawn with RDKit from the matching
+`smiles` values in `cichem_views.mv_chemical_compounds`. When updating them,
+match the structures and example output by CICHEM ID.
+
 To publish, enable GitHub Actions as the Pages source when the repository
 plan supports it. Review site visibility before running **pkgdown** from
 main with **deploy** checked.

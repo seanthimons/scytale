@@ -13,3 +13,5 @@
 ^\.gitleaks\.toml$
 ^_pkgdown\.yml$
 ^docs$
+^pkgdown$
+^vignettes/articles$

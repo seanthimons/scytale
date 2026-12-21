@@ -1,0 +1,90 @@
+---
+title: "Query DuckDB databases"
+description: "Use DBI to read a standalone source over HTTPS or query a verified local DuckDB snapshot."
+---
+
+A `source/` dataset is a standalone DuckDB file. Query it over HTTPS
+for a small selection of rows. A `platform/` dataset is a compressed
+quarterly snapshot. Download and extract it first. Both connection modes
+use the same DBI interface.
+
+```r
+install.packages(c("DBI", "duckdb"))
+library(scytale)
+```
+
+## Read a remote table
+
+The CIEXPO-Media source includes individual sample measurements.
+Start with a chemical identifier and request a few rows. The query
+joins each measurement to its chemical and sample medium using the source's
+internal keys.
+
+```r
+con <- cipher_connect("source/ciexpo_media", version = 2)
+samples <- tryCatch(
+  DBI::dbGetQuery(con, "
+    SELECT c.cichem_id, c.casrn, m.harmonized_medium,
+           s.reported_result, s.reported_units, s.detected
+    FROM ciexpo_media.harmonized_sample_data AS s
+    JOIN ciexpo_media.chemicals AS c ON s.chemical_id = c.id
+    JOIN ciexpo_media.media AS m ON s.media_id = m.id
+    WHERE c.cichem_id = ?
+    LIMIT 5
+  ", params = list("CICHEM000201822")),
+  finally = DBI::dbDisconnect(con)
+)
+samples
+```
+
+DuckDB may install its `httpfs` extension on first use. It reads blocks
+on demand. A SQL limit restricts the number of returned rows, but a join
+or scan can still transfer much of the 5.36 GB file. Consult the
+[CIEXPO-Media dictionary](https://ndownloader.figshare.com/files/72794929)
+before combining units or interpreting detection flags.
+
+## Download one snapshot
+
+Try the emissions snapshot first. Version 1 transfers about 10 MB and
+extracts to about 28 MB. The downloader checks the byte count, available
+checksums and DuckDB signature. It discards the archive after extraction.
+
+```r
+library(scytale)
+path <- cipher_download("platform/ciexpo_emission", "~/cipher-data", version = 1)
+file.info(path)$size
+```
+
+Use the returned path to reconnect without contacting Figshare. The
+`main._release` table records the data release and revision.
+
+```r
+con <- cipher_connect(path = path)
+tryCatch({
+  print(DBI::dbGetQuery(con, "SELECT release_version, revision FROM main._release"))
+  DBI::dbGetQuery(con, "
+    SELECT table_schema, table_name
+    FROM information_schema.tables
+    WHERE table_catalog = current_database()
+    ORDER BY table_schema, table_name
+  ")
+}, finally = DBI::dbDisconnect(con))
+```
+
+## Reuse a connection
+
+`cipher_connect()` attaches the database read-only as `src` and makes it
+current. Use `schema.table` in SQL. With dbplyr, keep the connection open
+until you collect the result.
+
+```r
+# Requires dplyr and dbplyr
+con <- cipher_connect(path = path)
+tryCatch({
+  release <- dplyr::tbl(con, dbplyr::in_schema("main", "_release"))
+  dplyr::collect(release)
+}, finally = DBI::dbDisconnect(con))
+```
+
+Keep the checksums alongside each local file. To move to a newer release,
+[check the snapshot versions](snapshots.html) and download the one you need.
