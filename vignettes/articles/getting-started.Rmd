@@ -66,19 +66,45 @@ These are summaries. For individual measurements, use the
 ## Check a request offline
 
 Each endpoint has a reference page with its accepted projections.
-Use `scytale_dry_run()` to inspect the HTTP method and URL before sending
-a request. The example restores live requests even if validation fails.
+Use `scytale_dry_run(TRUE)` to validate the arguments and return a prepared
+`httr2_request` without sending it. `scytale_run_verbose(TRUE)` reports the
+HTTP method and, when a request is sent and receives a response, its status
+code. The verbose messages contain only the method, dry-run marker or status
+code. The example restores both options even if validation fails.
 
 ```{r}
 library(scytale)
-scytale_dry_run(TRUE)
+previous <- options("scytale.dry_run", "scytale.run_verbose")
 request <- tryCatch(
-  get_chemical_search_equal("80-05-7", "standard"),
-  finally = scytale_dry_run(FALSE)
+  {
+    scytale_dry_run(TRUE)
+    scytale_run_verbose(TRUE)
+    get_chemical_search_equal("80-05-7", "standard")
+  },
+  finally = options(previous)
 )
 request$url
 ```
 
-Dry runs apply only to API wrappers. Figshare functions still make
-network requests. For local-only work, see
-[Look up chemical identities](chemical-identity.html).
+Both flags apply to CIPHER API wrappers for the current R session. Figshare
+functions still make their own network requests. If `scytale.dry_run` is
+unset, setting `SCYTALE_DRY_RUN` to `true`, `1` or `yes` enables dry runs. An explicit
+`scytale_dry_run(FALSE)` overrides the environment flag. Use
+`options(scytale.dry_run = NULL)` to restore the environment fallback.
+
+## Adjust API timeouts and retries
+
+CIPHER wrappers default to 30 seconds per attempt and zero retries.
+Set `scytale.request` to adjust both for the current session. For example,
+allow up to 60 seconds per attempt and two retries for transient HTTP
+responses from a GET request.
+
+```r
+previous <- options(scytale.request = list(timeout = 60, max_retries = 2L))
+result <- tryCatch(
+  get_chemical_search_equal("80-05-7", "standard"),
+  finally = options(previous)
+)
+```
+
+Use `scytale.request` with `base_url` to point API wrappers at a test server.
