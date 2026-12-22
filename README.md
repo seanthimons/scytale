@@ -1,4 +1,4 @@
-# scytale
+# scytale <img src="man/figures/scytale-logo.svg" align="right" width="120" alt="Scytale hex logo" />
 
 Use the unofficial UL Chemical Insights CIPHER client to look up chemicals,
 query a remote DuckDB database or download a versioned release for offline
