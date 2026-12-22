@@ -3,6 +3,11 @@
 **scytale** is an unofficial R client for [UL Chemical Insights’ CIPHER platform](https://apps.chemicalinsights.ul.org/cipher/).
 Find a chemical, follow its exposure records or query a versioned DuckDB snapshot.
 
+A **scytale** (pronounced **SKIT-uh-lee**, rhyming with *Italy*) was a rod
+used in ancient Sparta to send secret messages. The sender wrote across a
+strip wound around the rod, and the recipient rewrapped it around a rod of
+the same diameter to read it. [Northern Kentucky University’s notes on the scytale](https://websites.nku.edu/~christensen/1402%20other%20transposition%20ciphers.pdf#page=15)
+
 <div class="identity-demo">
 <fieldset>
 <legend>Look up a chemical</legend>
@@ -65,6 +70,8 @@ pak::pkg_install("seanthimons/scytale")
 library(scytale)
 ```
 
+[Check your CIPHER API connection](reference/cipher_check_connection.html)
+
 [Make your first API request →](articles/getting-started.html)
 
 </div>
@@ -85,3 +92,11 @@ library(scytale)
 Browse the [function reference](reference/index.html) for all 65 observed API
 operations and the database helpers. See [authors and citation](authors.html)
 and the [MIT license](LICENSE-text.html).
+
+## Cite CIPHER
+
+Credit UL Research Institutes’ Chemical Insights when using CIPHER. Include
+both citations when your work uses the website and its data. [CIPHER citation guidance and data sources](https://apps.chemicalinsights.ul.org/cipher/about)
+
+- Website — Gong, H., et al. (2026). [UL Research Institutes’ Chemical Insights’ Platform for Hazard, Exposure, and Risk (CIPHER)](https://doi.org/10.60752/102376.31400190).
+- Data — Rashid, A., et al. (2026). [UL Research Institutes’ Chemical Insights' Data Platform](https://doi.org/10.60752/102376.35297437).

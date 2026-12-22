@@ -78,5 +78,6 @@ reference:
   - has_concept("Toxicokinetics endpoints")
 - title: Request controls
   contents:
+  - cipher_check_connection
   - scytale_dry_run
   - scytale_run_verbose

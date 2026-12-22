@@ -4,11 +4,32 @@ Use the unofficial UL Chemical Insights CIPHER client to look up chemicals,
 query a remote DuckDB database or download a versioned release for offline
 analysis. The public requests observed in December 2026 required no key.
 
+A **scytale** (pronounced **SKIT-uh-lee**, rhyming with *Italy*) was a rod
+used in ancient Sparta to send secret messages. The sender wrote across a
+strip wound around the rod, and the recipient rewrapped it around a rod of
+the same diameter to read it. [Northern Kentucky University’s notes on the scytale](https://websites.nku.edu/~christensen/1402%20other%20transposition%20ciphers.pdf#page=15)
+
 From the project root, install the package and its dependencies with
 `pak::local_install(".")`. The generated client runs without specmill.
 For `cipher_connect()` and `cipher_lookup()`, install the optional database packages with
 `install.packages(c("DBI", "duckdb"))`. API calls and file downloads work
 without them.
+
+## Check your connection
+
+Run `scytale::cipher_check_connection()` to check whether the CIPHER API’s
+health endpoint responds and reports `UP`. The result includes the HTTP
+status and CIPHER’s reported health status.
+
+## Cite CIPHER
+
+Scytale accesses data from UL Research Institutes’ Chemical Insights.
+Use the citation for the resource you used and include both when your work
+uses the website and its data. For a pinned snapshot, record the versioned
+DOI from its Figshare record. [CIPHER citation guidance and data sources](https://apps.chemicalinsights.ul.org/cipher/about)
+
+- Website — Gong, H., et al. (2026). *UL Research Institutes’ Chemical Insights’ Platform for Hazard, Exposure, and Risk (CIPHER).* UL Research Institutes. [DOI 10.60752/102376.31400190](https://doi.org/10.60752/102376.31400190)
+- Data — Rashid, A., et al. (2026). *UL Research Institutes’ Chemical Insights' Data Platform.* UL Research Institutes. [DOI 10.60752/102376.35297437](https://doi.org/10.60752/102376.35297437)
 
 ## Look up a chemical
 
@@ -61,6 +82,8 @@ see the observed projections. For example, `?get_chemical_search_equal`
 lists `standard` and `full`. To inspect a request offline, turn on
 `scytale_dry_run(TRUE)` and call the wrapper. Restore normal API calls
 with `scytale_dry_run(FALSE)`. This setting only affects CIPHER wrappers.
+Use `scytale_run_verbose(TRUE)` to see request methods and response status
+codes. [Request diagnostics and controls](https://seanthimons.github.io/scytale/articles/getting-started.html#check-a-request-offline)
 
 The [endpoint reference](https://github.com/seanthimons/scytale/blob/main/schema/NOTES.md) covers the six endpoint families,
 sample requests, known projection errors and the routes excluded from the
