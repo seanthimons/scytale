@@ -1,6 +1,6 @@
 Package: scytale
 Title: Access UL Chemical Insights CIPHER Data
-Version: 0.0.0.9000
+Version: 0.0.1
 Authors@R: person("Sean", "Thimons", email = "thimons.sean@gmail.com",
         role = c('aut', 'cre'))
 Description: Search chemicals, retrieve exposure, hazard and toxicokinetic
