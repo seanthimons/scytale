@@ -10,8 +10,8 @@ no database download.
 
 ## Install the package
 
-With access to the private GitHub repository, install scytale in R 4.1 or
-later. If you already have a checkout, run `pak::local_install(".")`
+Install scytale from GitHub with R 4.1 or later. If you already have a
+checkout, run `pak::local_install(".")`
 from its root instead of the GitHub install command.
 
 ```r

@@ -655,6 +655,7 @@
     "man/cipher_databases.Rd": "9d147ea1cf0dc308e0c22b8593d96836fa88bad53c1ee621338dcdb34d84ff01",
     "man/cipher_download.Rd": "7e3740250059554b2ee15b82fa8033f5b29b4b44810435e9a35fd6a42c918c8d",
     "man/cipher_lookup.Rd": "29090949ec896fa335493d370c43dffb43e4d19765a8bb3a6f10f2641bff3f97",
+    "man/figures/scytale-logo.svg": "3f2095b758b5ebc4f556b4ba547f08b9170082ac835eb9f05478bbd8eacfb0c4",
     "man/get_chemical_collection_chemicals_by_cichem_id.Rd": "f9469647716b429fae8f449126612d51bb63452f441178de8d5eac8856b9f07f",
     "man/get_chemical_collection_chemicals_by_collection_id.Rd": "1fc53cceca98e6509a1391891c0feeaaf1bc329af8d8a9a26a5bfc90e2e5f644",
     "man/get_chemical_collections.Rd": "af09e6a0b041063c8ba3ba2530e0e3dfc10fb6276e66f23e3094fdbbe6c395ee",

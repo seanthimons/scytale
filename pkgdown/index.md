@@ -1,5 +1,9 @@
 # Explore CIPHER data in R
 
+<div class="home-logo">
+<img class="logo" src="reference/figures/scytale-logo.svg" alt="Scytale hex logo" width="120">
+</div>
+
 **scytale** is an unofficial R client for [UL Chemical Insights’ CIPHER platform](https://apps.chemicalinsights.ul.org/cipher/).
 Find a chemical, follow its exposure records or query a versioned DuckDB snapshot.
 
@@ -62,7 +66,7 @@ the same diameter to read it. [Northern Kentucky University’s notes on the scy
 
 ## Install scytale
 
-Installation requires access to the private GitHub repository.
+Install from GitHub with R 4.1 or later.
 
 ```r
 install.packages("pak")

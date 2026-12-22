@@ -45,8 +45,9 @@ div.sourceCode pre { padding: 1rem; }
 .template-home .page-header { margin: 2.7rem 0 .7rem; padding: 0; border: 0; min-height: 0; }
 .template-home h1 { font-size: clamp(2.25rem, 5vw, 3.7rem); letter-spacing: -.05em; }
 .template-home h1 .anchor { display: none; }
-.template-home .page-header + p { max-width: 74ch; margin: 0; }
-.identity-demo { margin-top: 2rem; }
+.template-home .home-logo p { margin: 0; }
+.template-home .page-header + .home-logo + p { max-width: 74ch; margin: 0; }
+.identity-demo { clear: right; margin-top: 2rem; }
 .identity-demo fieldset { position: relative; margin: 0; }
 .identity-demo legend {
   width: auto;
@@ -147,6 +148,7 @@ div.sourceCode pre { padding: 1rem; }
 }
 @media (max-width: 767.98px) {
   .template-home .page-header { margin-top: 1.6rem; }
+  .template-home img.logo { width: 80px; margin-left: 1rem; }
   .identity-demo fieldset { text-align: left; }
   .identity-demo legend { float: none; margin-bottom: .5rem; }
   .identity-demo label { padding-inline: .6rem; }
