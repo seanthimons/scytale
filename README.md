@@ -11,9 +11,15 @@ the same diameter to read it. [Northern Kentucky University’s notes on the scy
 
 From the project root, install the package and its dependencies with
 `pak::local_install(".")`. The generated client runs without specmill.
-For `cipher_connect()` and `cipher_lookup()`, install the optional database packages with
-`install.packages(c("DBI", "duckdb"))`. API calls and file downloads work
-without them.
+API calls and file downloads need no database packages. For the database
+examples, install the optional packages once.
+
+```r
+install.packages(c("DBI", "duckdb", "dplyr", "dbplyr"))
+```
+
+Only `cipher_tbl()` needs dplyr and dbplyr. For `cipher_connect()` and
+`cipher_lookup()` alone, DBI and duckdb are enough.
 
 ## Check your connection
 
@@ -201,26 +207,30 @@ to read the required blocks over HTTPS. The first query may install the
 extension. A wide scan can still transfer much of the file. For whole-file
 checksum verification or repeated scans, use `cipher_download()`.
 
+`cipher_tbl()` takes a connection, a schema name and a table name.
+Use dplyr to narrow the query to bisphenol A. dbplyr translates the
+pipeline into SQL, and `collect()` brings the result into R.
+
 ```r
 library(scytale)
+library(dplyr)
 
 con <- cipher_connect("source/ciexpo_media", version = 2)
-tryCatch(
-  DBI::dbGetQuery(con, "
-    SELECT DISTINCT cichem_id, preferred_name, dtxsid
-    FROM ciexpo_media.chemicals
-    WHERE cichem_id = ?
-  ", params = list("CICHEM000201822")),
+bpa <- tryCatch(
+  cipher_tbl(con, "ciexpo_media", "chemicals") %>%
+    filter(cichem_id == "CICHEM000201822") %>%
+    distinct(cichem_id, preferred_name, dtxsid) %>%
+    collect(),
   finally = DBI::dbDisconnect(con)
 )
+bpa
 ```
 
-Both connection modes attach the database read-only as `src` and select it
-as the current database. Use `schema.table` or `src.schema.table` in SQL.
-With dplyr and dbplyr installed, use
-`dplyr::tbl(con, dbplyr::in_schema("ciexpo_media", "chemicals"))` while the
-connection is open. CIEXPO-Media's `reported_chemical_name` is the name a
-source reported for a record. Use the identifiers API for curated synonyms.
+Keep the connection open until you collect the result. The
+[DuckDB guide](https://seanthimons.github.io/scytale/articles/duckdb.html)
+shows how to join tables, count measurements by medium and use SQL directly.
+CIEXPO-Media's `reported_chemical_name` is the name a source reported for a
+record. Use the identifiers API for curated synonyms.
 
 ## Download and open one file
 
@@ -230,6 +240,7 @@ such as `"~/cipher-data"` to keep the file across R sessions.
 
 ```r
 library(scytale)
+library(dplyr)
 
 dest <- file.path(tempdir(), "cipher-data")
 path <- cipher_download("platform/ciexpo_emission", dest, version = 1)
@@ -237,7 +248,9 @@ path
 
 con <- cipher_connect(path = path)
 tryCatch(
-  DBI::dbGetQuery(con, "SELECT release_version, revision FROM main._release"),
+  cipher_tbl(con, "main", "_release") %>%
+    select(release_version, revision) %>%
+    collect(),
   finally = DBI::dbDisconnect(con)
 )
 ```

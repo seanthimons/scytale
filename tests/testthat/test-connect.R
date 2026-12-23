@@ -95,3 +95,32 @@ test_that('remote selection resolves only the pinned source and uses the same SQ
     )$readonly
   )
 })
+
+test_that('cipher_tbl supports lazy dplyr queries on a read-only connection', {
+  skip_if_not_installed('duckdb')
+  skip_if_not_installed('dplyr')
+  skip_if_not_installed('dbplyr')
+  path <- make_test_database(file.path(withr::local_tempdir(), 'media.duckdb'))
+  con <- cipher_connect(path = path)
+  withr::defer(DBI::dbDisconnect(con))
+
+  chemicals <- cipher_tbl(con, 'ciexpo_media', 'chemicals')
+  query <- chemicals |>
+    dplyr::filter(cichem_id == 'CICHEM000201822') |>
+    dplyr::select(preferred_name)
+  expect_s3_class(query, 'tbl_lazy')
+  expect_identical(dplyr::collect(query)$preferred_name, 'Bisphenol A')
+})
+
+test_that('cipher_tbl requires one schema and table name and an open connection', {
+  skip_if_not_installed('duckdb')
+  skip_if_not_installed('dplyr')
+  skip_if_not_installed('dbplyr')
+  path <- make_test_database(file.path(withr::local_tempdir(), 'media.duckdb'))
+  con <- cipher_connect(path = path)
+  tryCatch({
+    expect_error(cipher_tbl(con, ' ', 'chemicals'), 'schema must be one nonempty')
+    expect_error(cipher_tbl(con, 'ciexpo_media', c('a', 'b')), 'table must be one nonempty')
+  }, finally = DBI::dbDisconnect(con))
+  expect_error(cipher_tbl(con, 'ciexpo_media', 'chemicals'), 'open DuckDB connection')
+})

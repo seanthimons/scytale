@@ -19,6 +19,8 @@ Imports:
     zip (>= 3.0.0)
 Suggests:
     DBI,
+    dbplyr,
+    dplyr,
     duckdb (>= 1.4.0),
     promises,
     testthat (>= 3.2.0),

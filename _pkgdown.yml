@@ -52,6 +52,7 @@ reference:
   - cipher_check_updates
   - cipher_download
   - cipher_connect
+  - cipher_tbl
 - title: Chemistry
   desc: Search by name or identifier, then inspect structures, properties and synonyms.
   contents:

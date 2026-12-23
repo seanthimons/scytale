@@ -2,7 +2,8 @@
 #'
 #' Supply either a remote source dataset key or a path to a local DuckDB
 #' file. Both modes attach the database read-only as \code{src} and make it
-#' the current database, so the same schema-qualified SQL works in both.
+#' the current database. Use \code{\link{cipher_tbl}} to query tables with
+#' dplyr, or pass SQL to \code{DBI::dbGetQuery()}.
 #'
 #' Install the optional DBI and duckdb packages first. DuckDB normally
 #' loads its httpfs extension automatically for HTTPS access. The first
@@ -24,14 +25,24 @@
 #'   \code{DBI::dbDisconnect(con)} when finished.
 #' @examples
 #' \dontrun{
+#' library(dplyr)
 #' con <- cipher_connect("source/ciexpo_media", version = 2)
-#' DBI::dbGetQuery(con, "SELECT preferred_name FROM ciexpo_media.chemicals LIMIT 5")
-#' DBI::dbDisconnect(con)
+#' tryCatch(
+#'   cipher_tbl(con, "ciexpo_media", "chemicals") %>%
+#'     select(preferred_name) %>%
+#'     head(5) %>%
+#'     collect(),
+#'   finally = DBI::dbDisconnect(con)
+#' )
 #'
 #' file <- cipher_download("platform/ciexpo_emission", tempdir(), version = 1)
 #' con <- cipher_connect(path = file)
-#' DBI::dbGetQuery(con, "SELECT release_version, revision FROM main._release")
-#' DBI::dbDisconnect(con)
+#' tryCatch(
+#'   cipher_tbl(con, "main", "_release") %>%
+#'     select(release_version, revision) %>%
+#'     collect(),
+#'   finally = DBI::dbDisconnect(con)
+#' )
 #' }
 #' @export
 cipher_connect <- function(dataset = NULL, version = NULL, path = NULL) {
@@ -79,4 +90,42 @@ cipher_connect <- function(dataset = NULL, version = NULL, path = NULL) {
   DBI::dbExecute(con, 'USE src')
   on.exit(NULL)
   con
+}
+
+#' Query a CIPHER table with dplyr
+#'
+#' Install dplyr and dbplyr to use this helper. Apply dplyr verbs to build
+#' a query that runs in DuckDB. Use \code{dplyr::collect()} to bring the
+#' result into R before closing the connection.
+#'
+#' @param con An open DuckDB connection from \code{\link{cipher_connect}}.
+#' @param schema Schema name, such as \code{"ciexpo_media"} or \code{"main"}.
+#' @param table Table or view name within the schema, such as \code{"chemicals"}.
+#' @return A lazy dbplyr table. The caller retains the connection.
+#' @examples
+#' \dontrun{
+#' library(dplyr)
+#' con <- cipher_connect("source/ciexpo_media", version = 2)
+#' tryCatch(
+#'   cipher_tbl(con, "ciexpo_media", "chemicals") %>%
+#'     filter(cichem_id == "CICHEM000201822") %>%
+#'     distinct(cichem_id, preferred_name, dtxsid) %>%
+#'     collect(),
+#'   finally = DBI::dbDisconnect(con)
+#' )
+#' }
+#' @export
+cipher_tbl <- function(con, schema, table) {
+  check_string(schema, 'schema')
+  check_string(table, 'table')
+  if (!inherits(con, 'duckdb_connection') || !DBI::dbIsValid(con)) {
+    stop('con must be an open DuckDB connection.')
+  }
+  if (
+    !requireNamespace('dplyr', quietly = TRUE) ||
+      !requireNamespace('dbplyr', quietly = TRUE)
+  ) {
+    stop('Install the dplyr and dbplyr packages to use cipher_tbl().')
+  }
+  dplyr::tbl(con, dbplyr::in_schema(schema, table))
 }

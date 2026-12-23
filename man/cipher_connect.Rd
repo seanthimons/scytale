@@ -23,7 +23,8 @@ A DuckDB DBI connection usable with DBI and dbplyr. Close it with
 \description{
 Supply either a remote source dataset key or a path to a local DuckDB
 file. Both modes attach the database read-only as \code{src} and make it
-the current database, so the same schema-qualified SQL works in both.
+the current database. Use \code{\link{cipher_tbl}} to query tables with
+dplyr, or pass SQL to \code{DBI::dbGetQuery()}.
 }
 \details{
 Install the optional DBI and duckdb packages first. DuckDB normally
@@ -38,13 +39,23 @@ request or network access.
 }
 \examples{
 \dontrun{
+library(dplyr)
 con <- cipher_connect("source/ciexpo_media", version = 2)
-DBI::dbGetQuery(con, "SELECT preferred_name FROM ciexpo_media.chemicals LIMIT 5")
-DBI::dbDisconnect(con)
+tryCatch(
+  cipher_tbl(con, "ciexpo_media", "chemicals") \%>\%
+    select(preferred_name) \%>\%
+    head(5) \%>\%
+    collect(),
+  finally = DBI::dbDisconnect(con)
+)
 
 file <- cipher_download("platform/ciexpo_emission", tempdir(), version = 1)
 con <- cipher_connect(path = file)
-DBI::dbGetQuery(con, "SELECT release_version, revision FROM main._release")
-DBI::dbDisconnect(con)
+tryCatch(
+  cipher_tbl(con, "main", "_release") \%>\%
+    select(release_version, revision) \%>\%
+    collect(),
+  finally = DBI::dbDisconnect(con)
+)
 }
 }

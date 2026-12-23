@@ -86,7 +86,7 @@ library(scytale)
 - [Look up chemical identities](articles/chemical-identity.html)<br>
   Match names, synonyms and identifiers offline.
 - [Query DuckDB databases](articles/duckdb.html)<br>
-  Read a remote table or work from a local file.
+  Use dplyr to query remote tables and local snapshots.
 - [Choose a dataset and track updates](articles/snapshots.html)<br>
   Compare file sizes, pin versions and check for revisions.
 

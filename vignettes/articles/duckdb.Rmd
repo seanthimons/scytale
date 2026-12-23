@@ -1,46 +1,77 @@
 ---
 title: "Query DuckDB databases"
-description: "Use DBI to read a standalone source over HTTPS or query a verified local DuckDB snapshot."
+description: "Use dplyr to join and summarize CIPHER measurements over HTTPS or query a verified local DuckDB snapshot."
 ---
 
-A `source/` dataset is a standalone DuckDB file. Query it over HTTPS
-for a small selection of rows. A `platform/` dataset is a compressed
-quarterly snapshot. Download and extract it first. Both connection modes
-use the same DBI interface.
+A `source/` dataset is a standalone DuckDB file that you can query over
+HTTPS. A `platform/` dataset is a compressed quarterly snapshot that you
+download and extract first. Use `cipher_connect()` and `cipher_tbl()` for
+both kinds of data.
 
 ```r
-install.packages(c("DBI", "duckdb"))
+install.packages(c("DBI", "duckdb", "dplyr", "dbplyr"))
 library(scytale)
+library(dplyr)
 ```
 
 ## Read a remote table
 
-The CIEXPO-Media source includes individual sample measurements.
-Start with a chemical identifier and request a few rows. The query
-joins each measurement to its chemical and sample medium using the source's
-internal keys.
+The CIEXPO-Media source includes individual sample measurements. Start by
+finding the chemical records for bisphenol A. Pass the schema and table
+names separately to `cipher_tbl()`.
 
 ```r
 con <- cipher_connect("source/ciexpo_media", version = 2)
-samples <- tryCatch(
-  DBI::dbGetQuery(con, "
-    SELECT c.cichem_id, c.casrn, m.harmonized_medium,
-           s.reported_result, s.reported_units, s.detected
-    FROM ciexpo_media.harmonized_sample_data AS s
-    JOIN ciexpo_media.chemicals AS c ON s.chemical_id = c.id
-    JOIN ciexpo_media.media AS m ON s.media_id = m.id
-    WHERE c.cichem_id = ?
-    LIMIT 5
-  ", params = list("CICHEM000201822")),
-  finally = DBI::dbDisconnect(con)
-)
-samples
+
+bpa <- cipher_tbl(con, "ciexpo_media", "chemicals") %>%
+  filter(cichem_id == "CICHEM000201822") %>%
+  select(id, cichem_id, casrn)
+
+bpa %>% collect()
 ```
 
-DuckDB may install its `httpfs` extension on first use. It reads blocks
-on demand. A SQL limit restricts the number of returned rows, but a join
-or scan can still transfer much of the 5.36 GB file. Consult the
-[CIEXPO-Media dictionary](https://ndownloader.figshare.com/files/72794929)
+`bpa` is a lazy table. dbplyr translates the dplyr verbs into SQL for
+DuckDB to execute. Calling `collect()` returns the matching rows to R
+and leaves `bpa` available for another query on the same connection.
+
+## Join measurements and count them by medium
+
+One CICHEM ID can match several records. Join each measurement to its
+chemical record using `chemical_id` and to its medium using `media_id`.
+Each key matches the `id` column in the corresponding table.
+
+```r
+media <- cipher_tbl(con, "ciexpo_media", "media") %>%
+  select(id, harmonized_medium)
+
+samples <- cipher_tbl(con, "ciexpo_media", "harmonized_sample_data") %>%
+  select(chemical_id, media_id, reported_result, reported_units, detected) %>%
+  inner_join(bpa, by = c("chemical_id" = "id")) %>%
+  inner_join(media, by = c("media_id" = "id")) %>%
+  select(cichem_id, casrn, harmonized_medium, reported_result, reported_units, detected)
+
+samples %>%
+  head(5) %>%
+  collect()
+```
+
+Count all matching measurements by medium. The five-row limit applied
+only to the preview. These counts include only rows with both a matching
+chemical and a matching medium.
+
+```r
+counts <- samples %>%
+  count(harmonized_medium, name = "measurements", sort = TRUE) %>%
+  collect()
+
+DBI::dbDisconnect(con)
+counts
+```
+
+DuckDB may install its `httpfs` extension on first use. It reads blocks on
+demand. Even a query that returns five rows can transfer much of the 5.36 GB
+file if it requires a large scan or join. Use a local copy for repeated
+analysis. Consult the [CIEXPO-Media dictionary](https://ndownloader.figshare.com/files/72794929)
 before combining units or interpreting detection flags.
 
 ## Download one snapshot
@@ -50,41 +81,43 @@ extracts to about 28 MB. The downloader checks the byte count, available
 checksums and DuckDB signature. It discards the archive after extraction.
 
 ```r
-library(scytale)
 path <- cipher_download("platform/ciexpo_emission", "~/cipher-data", version = 1)
 file.info(path)$size
 ```
 
 Use the returned path to reconnect without contacting Figshare. The
-`main._release` table records the data release and revision.
+`_release` table in the `main` schema records the data release and revision.
+The `finally` clause closes the connection even if the query fails.
 
 ```r
 con <- cipher_connect(path = path)
-tryCatch({
-  print(DBI::dbGetQuery(con, "SELECT release_version, revision FROM main._release"))
+tryCatch(
+  cipher_tbl(con, "main", "_release") %>%
+    select(release_version, revision) %>%
+    collect(),
+  finally = DBI::dbDisconnect(con)
+)
+```
+
+Keep the checksums alongside each local file. To move to a newer release,
+[check the snapshot versions](snapshots.html) and download the one you need.
+
+## Inspect the catalog with SQL
+
+You can also use DBI directly with just DBI and duckdb installed.
+`cipher_connect()` attaches the database read-only as `src` and makes it
+current. Use `schema.table` or `src.schema.table` in SQL. To find names
+for `cipher_tbl()`, list the tables and views in the snapshot.
+
+```r
+con <- cipher_connect(path = path)
+tryCatch(
   DBI::dbGetQuery(con, "
     SELECT table_schema, table_name
     FROM information_schema.tables
     WHERE table_catalog = current_database()
     ORDER BY table_schema, table_name
-  ")
-}, finally = DBI::dbDisconnect(con))
+  "),
+  finally = DBI::dbDisconnect(con)
+)
 ```
-
-## Reuse a connection
-
-`cipher_connect()` attaches the database read-only as `src` and makes it
-current. Use `schema.table` in SQL. With dbplyr, keep the connection open
-until you collect the result.
-
-```r
-# Requires dplyr and dbplyr
-con <- cipher_connect(path = path)
-tryCatch({
-  release <- dplyr::tbl(con, dbplyr::in_schema("main", "_release"))
-  dplyr::collect(release)
-}, finally = DBI::dbDisconnect(con))
-```
-
-Keep the checksums alongside each local file. To move to a newer release,
-[check the snapshot versions](snapshots.html) and download the one you need.

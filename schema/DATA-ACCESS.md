@@ -22,7 +22,9 @@ has sample summaries and study detections. Use the source file when you need
 individual results. The [CSV dictionary](https://ndownloader.figshare.com/files/72794929)
 describes the measurement, location, quality and detection fields.
 
-This example uses DBI and DuckDB for R with the [httpfs extension](https://duckdb.org/docs/stable/core_extensions/httpfs/overview).
+For a dplyr workflow, see [how to join measurements with `cipher_tbl()`](https://seanthimons.github.io/scytale/articles/duckdb.html).
+The SQL example below shows how to query the file directly without scytale.
+It uses DBI and DuckDB for R with the [httpfs extension](https://duckdb.org/docs/stable/core_extensions/httpfs/overview).
 The first installation requires network access. The file server returned
 HTTP 206 for a byte-range request. DuckDB can read selected blocks from the
 5.36 GB file without first saving a local copy. Large scans can still transfer
