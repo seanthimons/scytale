@@ -16,8 +16,20 @@ library(dplyr)
 
 ## Read a remote table
 
-The CIEXPO-Media source includes individual sample measurements. Start by
-finding the chemical records for bisphenol A. Pass the schema and table
+The CIEXPO-Media source includes individual sample measurements. Check
+which versions you can query before opening a connection. This step
+retrieves only metadata.
+
+```r
+versions <- cipher_versions("source/ciexpo_media")
+versions[c("version", "published_date", "filename", "latest")]
+```
+
+Choose the number from `version`. For example, Figshare article version 2
+contains `ciexpo_media_V1.duckdb`. Omit `version` for the latest article.
+All queries on the connection use the same file.
+
+To find the chemical records for bisphenol A, pass the schema and table
 names separately to `cipher_tbl()`.
 
 ```r

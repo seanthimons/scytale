@@ -13,7 +13,8 @@ result. An exact key queries only the relevant article.}
 
 \item{version}{A positive integer Figshare article version, or NULL for
 the latest. Select one article before pinning a version. The version
-in a database filename can differ from the article version.}
+in a database filename can differ from the article version. Use
+\code{\link{cipher_versions}} to list available article versions.}
 }
 \value{
 A data frame with dataset keys, download sizes in bytes (compressed

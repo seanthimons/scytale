@@ -160,11 +160,32 @@ platform[c("dataset", "filename", "bytes")]
 cipher_databases("source/ciexpo_media", version = 2)
 ```
 
-Use one exact dataset key to download. Pin the Figshare **article version**,
-which can differ from the version in the filename. Omitting `version` selects
-the latest version of that article. Record the catalog row with the file ID,
-MD5 and versioned article URL for reproducibility. Check the license and
-citation for each publication.
+## Find available versions
+
+Use `cipher_versions()` with one dataset key to see its history, newest first.
+This reads Figshare metadata only.
+
+```r
+library(scytale)
+
+versions <- cipher_versions("source/ciexpo_media")
+versions[c("version", "published_date", "filename", "bytes", "doi", "latest")]
+```
+
+| Article version | Filename |
+|---|---|
+| 2 | `ciexpo_media_V1.duckdb` |
+| 1 | `ciexpo_media_v0.duckdb` |
+
+Pass the **article version** from the `version` column to `cipher_connect()`
+or `cipher_download()`. For example, to query `ciexpo_media_V1.duckdb`, use
+`cipher_connect("source/ciexpo_media", version = 2)`. Omitting `version`
+selects the latest article version.
+
+For quarterly snapshots, try `cipher_versions("platform/cichem_views")`.
+Only versions containing that dataset appear. Save the selected row with
+your analysis for its versioned DOI, file ID and checksum. Check the
+license and citation for each publication.
 
 ## Check for quarterly updates
 

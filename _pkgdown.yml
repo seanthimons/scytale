@@ -49,6 +49,7 @@ reference:
   contents:
   - cipher_lookup
   - cipher_databases
+  - cipher_versions
   - cipher_check_updates
   - cipher_download
   - cipher_connect

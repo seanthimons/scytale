@@ -11,7 +11,8 @@ cipher_connect(dataset = NULL, version = NULL, path = NULL)
 from \code{\link{cipher_databases}}. Omit when using \code{path}.}
 
 \item{version}{Optional positive integer Figshare article version for
-remote access. The default selects the latest version.}
+remote access. The default selects the latest version. Use
+\code{\link{cipher_versions}} to see which versions are available.}
 
 \item{path}{Path to an existing local DuckDB file, for example the value
 returned by \code{\link{cipher_download}}.}

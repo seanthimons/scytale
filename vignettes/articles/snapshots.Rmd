@@ -53,22 +53,36 @@ size_table("source/")
 
 ## Pin a version
 
-Check today's catalog in R. This sends only metadata requests. Each row
-includes the file ID, download size in bytes, checksum when available and
-a versioned link to the article metadata.
+Use `cipher_databases()` to find dataset keys in the current catalog.
+Then pass one key to `cipher_versions()` to list the releases that contain
+that database, newest first. Both functions read only Figshare metadata.
 
 ```r
 library(scytale)
 
-item <- cipher_databases("platform/cichem_views")
-item[c("dataset", "filename", "version", "bytes", "file_id", "md5")]
+versions <- cipher_versions("platform/cichem_views")
+versions[c("version", "published_date", "filename", "bytes", "latest")]
 ```
 
-Use the Figshare **article version** to reproduce an analysis. A quarterly
-filename like `2026q4_r1` describes the data release and revision. Article
-versions can also change when only the publication metadata changes.
-Save the catalog row with your analysis and pass its version when
-[downloading or connecting](duckdb.html).
+The `latest` column marks the newest Figshare article version, which is
+the default for downloads and remote connections. If no row is marked
+`TRUE`, the latest article omits the dataset. Choose an older row and
+pass its `version` explicitly.
+
+For example, the following code selects article version 1 and downloads
+the 1.23 GB CICHEM archive. Save the selected row with your analysis
+for the versioned DOI and file checksum.
+
+```r
+item <- versions[versions$version == 1, ]
+item[c("doi", "article_url", "file_id", "md5")]
+path <- cipher_download(item$dataset, "~/cipher-data", version = item$version)
+```
+
+The **article version** can change when only publication metadata changes.
+A quarterly filename like `2026q4_r1` describes the data release and revision.
+For a standalone database, use the same `version` column when
+[connecting to a remote source](duckdb.html#read-a-remote-table).
 
 ## Check for a newer quarter
 

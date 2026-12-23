@@ -40,6 +40,93 @@ test_that('metadata alone lists all ten platform and six source databases', {
   )
 })
 
+test_that('source history lists published versions with their own file and citation', {
+  url <- 'https://api.figshare.com/v2/articles/34439610/versions'
+  current <- article_fixtures()[['34439610']]
+  current$doi <- '10.60752/102376.34439610.v2'
+  current$published_date <- '2026-12-18T22:54:23Z'
+  old <- current
+  old$version <- 1
+  old$doi <- '10.60752/102376.34439610.v1'
+  old$published_date <- '2026-10-14T15:00:21Z'
+  old$files[[2]]$name <- 'ciexpo_media_v0.duckdb'
+  old$files[[2]]$id <- 70035651
+  old$files[[2]]$download_url <- 'https://ndownloader.figshare.com/files/70035651'
+  httr2::local_mocked_responses(function(req) {
+    if (req$url == url) return(metadata_response(list(
+      list(version = 1, url = paste0(url, '/1')),
+      list(version = 2, url = paste0(url, '/2'))
+    )))
+    if (req$url == paste0(url, '/1')) return(metadata_response(old))
+    if (req$url == paste0(url, '/2')) return(metadata_response(current))
+    stop('Unexpected request: ', req$url)
+  })
+
+  versions <- cipher_versions('source/ciexpo_media')
+  expect_equal(versions$version, c(2, 1))
+  expect_identical(versions$latest, c(TRUE, FALSE))
+  expect_identical(versions$doi, c(current$doi, old$doi))
+  expect_identical(versions$published_date, c(current$published_date, old$published_date))
+  expect_identical(versions$filename, c('ciexpo_media_V1.duckdb', 'ciexpo_media_v0.duckdb'))
+  expect_equal(versions$file_id, c(72794935, 70035651))
+  expect_equal(versions$bytes[1], 5364789248)
+  expect_identical(versions$article_url, paste0(url, c('/2', '/1')))
+})
+
+test_that('platform history only includes releases containing the selected snapshot', {
+  url <- 'https://api.figshare.com/v2/articles/35297437/versions'
+  old <- article_fixtures()[['35297437']]
+  current <- old
+  current$version <- 3
+  current$files <- current$files[-2]
+  httr2::local_mocked_responses(function(req) {
+    if (req$url == url) return(metadata_response(list(list(version = 3), list(version = 1))))
+    if (req$url == paste0(url, '/3')) return(metadata_response(current))
+    if (req$url == paste0(url, '/1')) return(metadata_response(old))
+    stop('Unexpected request: ', req$url)
+  })
+
+  versions <- cipher_versions('platform/ciexpo_emission')
+  expect_identical(versions$dataset, 'platform/ciexpo_emission')
+  expect_equal(versions$version, 1)
+  expect_false(versions$latest)
+  expect_identical(versions$doi, NA_character_)
+  expect_identical(versions$published_date, NA_character_)
+  expect_error(cipher_versions('platform/unknown'), 'Missing')
+  old$files <- c(old$files, old$files[2])
+  expect_error(cipher_versions('platform/ciexpo_emission'), 'ambiguous')
+})
+
+test_that('versions without a DuckDB file are skipped while bad responses fail', {
+  current <- article_fixtures()[['34439610']]
+  old <- current
+  old$version <- 1
+  old$files <- old$files[1]
+  index <- list(list(version = 1), list(version = 2))
+  httr2::local_mocked_responses(function(req) {
+    metadata_response(switch(basename(req$url),
+      versions = index, '1' = old, '2' = current,
+      stop('Unexpected request: ', req$url)
+    ))
+  })
+  expect_equal(cipher_versions('source/ciexpo_media')$version, 2)
+  old$version <- 3
+  expect_error(cipher_versions('source/ciexpo_media'), 'Unexpected article')
+  index <- list(list(version = 1), list(version = 1))
+  expect_error(cipher_versions('source/ciexpo_media'), 'duplicate')
+  index <- list(list(version = -1))
+  expect_error(cipher_versions('source/ciexpo_media'), 'Invalid')
+})
+
+test_that('version history requires one exact dataset key', {
+  httr2::local_mocked_responses(function(req) stop('Unexpected network request'))
+  for (key in c('source', 'platform', 'source/unknown', 'platform/')) {
+    expect_error(cipher_versions(key), 'one dataset')
+  }
+  expect_error(cipher_versions(NULL), 'one nonempty')
+  expect_error(cipher_versions(c('source/citk', 'source/ciexpo_media')), 'one nonempty')
+})
+
 test_that('quarterly checks select the newest local snapshot per dataset', {
   root <- withr::local_tempdir()
   article <- article_fixtures()[['35297437']]

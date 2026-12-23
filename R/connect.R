@@ -18,7 +18,8 @@
 #' @param dataset One standalone key such as \code{"source/ciexpo_media"}
 #'   from \code{\link{cipher_databases}}. Omit when using \code{path}.
 #' @param version Optional positive integer Figshare article version for
-#'   remote access. The default selects the latest version.
+#'   remote access. The default selects the latest version. Use
+#'   \code{\link{cipher_versions}} to see which versions are available.
 #' @param path Path to an existing local DuckDB file, for example the value
 #'   returned by \code{\link{cipher_download}}.
 #' @return A DuckDB DBI connection usable with DBI and dbplyr. Close it with

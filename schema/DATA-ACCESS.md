@@ -126,6 +126,10 @@ independently of the archived version.
 
 ## Figshare JSON endpoints
 
+In R, `scytale::cipher_versions("source/ciexpo_media")` combines the version
+history and file metadata below. Pass the chosen `version` to
+`cipher_connect()` or `cipher_download()`.
+
 These public GET requests use the [Figshare v2 API](https://docs.figshare.com/v2/).
 They belong to a separate service and are excluded from the CIPHER contract.
 
