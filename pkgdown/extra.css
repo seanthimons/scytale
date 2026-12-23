@@ -34,7 +34,7 @@ div.sourceCode pre { padding: 1rem; }
   content: "";
   width: 1.65rem;
   height: 1.85rem;
-  background: url("scytale.svg") center / contain no-repeat;
+  background: url("reference/figures/scytale-logo.svg") center / contain no-repeat;
 }
 .navbar .nav-link { color: var(--ink); font-weight: 550; font-size: 1rem; }
 .navbar .nav-text { font: .85rem var(--bs-font-monospace); }
