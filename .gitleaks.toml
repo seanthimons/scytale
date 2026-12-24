@@ -3,10 +3,13 @@ title = "Scytale secret scanning"
 [extend]
 useDefault = true
 
-# Specmill records these four source fingerprints as 64 lowercase hex digits.
-[[allowlists]]
+# Only exempt specmill's SHA-256 input lines from the generic key rule.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
 description = "Specmill input hashes for the API helpers and OpenAPI schema"
 condition = "AND"
 paths = ['''^\.specmill/manifest\.json$''']
 regexTarget = "line"
-regexes = ['''^\s*"(R/api_(options|request|validation)\.R|schema/openapi\.json)": "[a-f0-9]{64}",?$''']
+regexes = ['''^\s*"(R/api_(options|request|sitrep|validation)\.R|schema/openapi\.json)": "[a-f0-9]{64}",?$''']
