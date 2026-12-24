@@ -14,14 +14,18 @@
       "hash": "83456c4041c4825259753d7261e209c8e8a2f279eb4657cc946538a155274e7e"
     },
     "NAMESPACE": {
-      "hash": "413c9c8829875e423f9cdb777a439b6f95fa1e1a610f2a89ce08498473a63d4e",
-      "operations": ["chemistry GET /chemical/details/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/details/search/by-cicomp-id/{cicompId}", "chemistry GET /chemical/identifier-types", "chemistry GET /chemical/identifiers/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/image/by-cichem-id/{cichemId}", "chemistry GET /chemical/properties/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/qc-level", "chemistry GET /chemical/search/contain/{query}", "chemistry GET /chemical/search/equal/{query}", "chemistry GET /chemical/search/start-with/{query}", "collections GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}", "collections GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}", "collections GET /chemical/collections", "collections GET /chemical/collections/search/by-id/{collectionId}", "collections GET /chemical/collections/search/by-name/{name}", "collections POST /chemical/collection/chemicals/integrate", "exposure GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}", "exposure GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}", "exposure GET /exposure/emission/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/predictions", "exposure GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media", "exposure GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/functional/collected/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/list-presence/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/product/category/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/product/composition/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/search/by-cichem-id/{cichemId}", "hazard GET /hazard/assessments/search/by-cichem-id/{cichemId}", "hazard GET /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}", "hazard GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/catmos/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/compara/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/exec-summary/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}", "hazard GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/summary", "targeted_assays GET /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}", "specmill validation"]
+      "hash": "90beaaf00cd2ce331c252d0afdd6b1d2c23228e3c6a49a07811d8e661f461ff2",
+      "operations": ["chemistry GET /chemical/details/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/details/search/by-cicomp-id/{cicompId}", "chemistry GET /chemical/identifier-types", "chemistry GET /chemical/identifiers/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/image/by-cichem-id/{cichemId}", "chemistry GET /chemical/properties/search/by-cichem-id/{cichemId}", "chemistry GET /chemical/qc-level", "chemistry GET /chemical/search/contain/{query}", "chemistry GET /chemical/search/equal/{query}", "chemistry GET /chemical/search/start-with/{query}", "collections GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}", "collections GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}", "collections GET /chemical/collections", "collections GET /chemical/collections/search/by-id/{collectionId}", "collections GET /chemical/collections/search/by-name/{name}", "collections POST /chemical/collection/chemicals/integrate", "exposure GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}", "exposure GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}", "exposure GET /exposure/emission/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/predictions", "exposure GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}", "exposure GET /exposure/intake/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media", "exposure GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media/search/by-cichem-id/{cichemId}", "exposure GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/consumer/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/consumer/summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/industrial/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/cdr/industrial/summary/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/functional/collected/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/functional/predicted/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/list-presence/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/product/category/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/product/composition/search/by-cichem-id/{cichemId}", "exposure GET /exposure/use/search/by-cichem-id/{cichemId}", "hazard GET /hazard/assessments/search/by-cichem-id/{cichemId}", "hazard GET /hazard/carcinogenic-classifications/search/by-cichem-id/{cichemId}", "hazard GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/catmos/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/compara/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/exec-summary/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}", "hazard GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}", "hazard GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}", "hazard GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/summary", "targeted_assays GET /hazard/targeted-assays/bioactivity/minimum/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}", "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/search/by-cichem-id/{cichemId}", "toxicokinetics GET /exposure/ivive/tk/exec-summary/search/by-cichem-id/{cichemId}", "cipher_health GET /actuator/health", "figshare GET /v2/articles/35297437/versions", "specmill sitrep", "specmill validation"]
     },
     "R/api_options.R": {
       "hash": "b9dfddc11de5702a94adb1ab7b0dc1ede857588ca6b1b15c7f50a2165b625846"
     },
     "R/api_request.R": {
       "hash": "d80cf37e87ad6b80b54e7bdfc018c67ca29a1ef7852b0b250994c11970745974"
+    },
+    "R/api_sitrep.R": {
+      "hash": "7932a6273ef8dbabf1893c0d254a496c36f4917eaea063bb4925f463b3873095",
+      "operations": "specmill sitrep"
     },
     "R/api_validation.R": {
       "hash": "63a87dff875f1d9b3c5b889594d8de76cdde76373660db341a1ecd20897d67f2",
@@ -34,6 +38,10 @@
     "R/collections.R": {
       "hash": "5d05d4b3d936c1c58a11e666c019c6182d608929805091f00a5d914351e21eca",
       "operations": ["collections GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}", "collections GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}", "collections GET /chemical/collections", "collections GET /chemical/collections/search/by-id/{collectionId}", "collections GET /chemical/collections/search/by-name/{name}", "collections POST /chemical/collection/chemicals/integrate"]
+    },
+    "R/diagnostics.R": {
+      "hash": "1ae17b243418a5fed9fb7b6b28fa43f23cadee0b4ae8edc953401eeaf856fb1a",
+      "operations": ["cipher_health GET /actuator/health", "figshare GET /v2/articles/35297437/versions"]
     },
     "R/exposure.R": {
       "hash": "edad096c6c0ace48ca91fbf8ee0e3647cca36839ae239f48c717c0584b99ddf1",
@@ -356,6 +364,10 @@
     "man/scytale_run_verbose.Rd": {
       "hash": "9988c5bd7d223883478863e63b0cfe89c40fb5ef02745cd7aedfd6dd50a97aa2"
     },
+    "man/scytale_sitrep.Rd": {
+      "hash": "1d047f2fe0df3801530d2533418fd5f4cd7a98739413ec2cfb9de43b6308e2ae",
+      "operations": "specmill sitrep"
+    },
     "schema/openapi.json": {
       "hash": "d2ea766c4db73870a4a282896bee8c3bcc548bde5d5cea5224900ebb3ffd9cf3"
     },
@@ -623,29 +635,34 @@
       "operations": "collections POST /chemical/collection/chemicals/integrate"
     }
   },
-  "toolkit_version": "0.5.2",
+  "toolkit_version": "0.5.17",
   "inputs": {
     "DESCRIPTION": "41a54ca1a32e65035e553bdc08d6939aea44568375947a1ca7d4bece4a7b8d78",
     "LICENSE": "83456c4041c4825259753d7261e209c8e8a2f279eb4657cc946538a155274e7e",
-    "NAMESPACE": "413c9c8829875e423f9cdb777a439b6f95fa1e1a610f2a89ce08498473a63d4e",
+    "NAMESPACE": "90beaaf00cd2ce331c252d0afdd6b1d2c23228e3c6a49a07811d8e661f461ff2",
     "R/api_options.R": "b9dfddc11de5702a94adb1ab7b0dc1ede857588ca6b1b15c7f50a2165b625846",
-    "R/api_request.R": "d80cf37e87ad6b80b54e7bdfc018c67ca29a1ef7852b0b250994c11970745974",
+    "R/api_request.R": "1e111592e80e3879e3b9acfc3c0832806712ffb163da0897957d3eda50b0236c",
+    "R/api_sitrep.R": "7932a6273ef8dbabf1893c0d254a496c36f4917eaea063bb4925f463b3873095",
     "R/api_validation.R": "63a87dff875f1d9b3c5b889594d8de76cdde76373660db341a1ecd20897d67f2",
     "R/check_connection.R": "efef55c01e3b659d1f97765a1ab59498356d85969623df5c0c6b31d0ad1fba76",
     "R/chemistry.R": "0cd76b0081f142b6713a8bb6125f663e1ed475ca227269b99a4ffda641a72b8a",
     "R/collections.R": "5d05d4b3d936c1c58a11e666c019c6182d608929805091f00a5d914351e21eca",
     "R/connect.R": "4f28e73bd3ae464a7077813b856f2d713ed46dbf7b086b3efc31823763cae1c6",
+    "R/diagnostics.R": "1ae17b243418a5fed9fb7b6b28fa43f23cadee0b4ae8edc953401eeaf856fb1a",
     "R/download.R": "26723e522def76a27d688eee53c0c684722f958b65a3c2d1e4173afdf31569f9",
     "R/exposure.R": "edad096c6c0ace48ca91fbf8ee0e3647cca36839ae239f48c717c0584b99ddf1",
     "R/figshare.R": "81596d3ba841d90f79472a222859e8c96880192b7e0eb12ca254a1e9c79c43e5",
     "R/hazard.R": "aa69605628515099a4cf247c391d7ea05ae787c33ec80b0a0a0054ffab6b29f1",
     "R/lookup.R": "7da5cde4711e225bd3f6f97c43ef1bef546c3438b4ac30001290f2879caf1288",
+    "R/sitrep_checks.R": "5dc37f82b422a0371880a07ffc67dbb8d538985ec94d973b9fdf13c72328e829",
     "R/targeted_assays.R": "f8bec9c6c979101810e4d4ea752f64191d3c301d0dc0b99796def3b988f1a6ff",
     "R/toxicokinetics.R": "e7aa12cdee6d5240d3353fb5c7eb75abe6a2634dcef70a5a37b7b76c812fbead",
     "R/updates.R": "8cd82717513d0fd7abde0f8253a6fa05dd70a37bd5065d97b692b1ba62215008",
     "apis/chemistry.yml": "b508d8dc05ea841b3ba77d046f9020d42bfdac9ead277f2da853d6ec61422338",
+    "apis/cipher_health.yml": "3a7bab72c3507c203f045427361106905b68d431eecc8187f346c9e5158c3b0d",
     "apis/collections.yml": "e62e53fcd39dbd6c3de95d442ca9d26a14a1be6538790d498f34d2993ef4616b",
     "apis/exposure.yml": "9e42a1bcbf5aa276271c7af8a1c3e7a8f77edc60f5b3d5b3563a62f28c3ef4a6",
+    "apis/figshare.yml": "d48369d2721a7e6aad6ca48baed5b44b5b24c4bb49d236f7e21bab1656709879",
     "apis/hazard.yml": "079a0ec704cf16f2d2c8f7ce3e2b47f24dd7c1245e63a9afa679fab43361ce5c",
     "apis/targeted_assays.yml": "c0eadd6a082e3094304a69dfea623ca2f2d73aa27bdd10b4273f9abc454d0272",
     "apis/toxicokinetics.yml": "ebfbbe908b9186adc94ba1fd192ff10ae06daed73a5b34de2d31900a286965d1",
@@ -725,8 +742,10 @@
     "man/post_chemical_collection_chemicals_integrate.Rd": "a9e9b70018c5e32aea8a2fcb32ffaaac3103b58fc14705fde6b8beceff80817d",
     "man/scytale_dry_run.Rd": "d34161d368c31e0e73210ed672414661947ceeef1af0e10640dabb4c0a5ecb1f",
     "man/scytale_run_verbose.Rd": "9988c5bd7d223883478863e63b0cfe89c40fb5ef02745cd7aedfd6dd50a97aa2",
+    "man/scytale_sitrep.Rd": "1d047f2fe0df3801530d2533418fd5f4cd7a98739413ec2cfb9de43b6308e2ae",
+    "schema/diagnostics.yml": "3714e1c2da8cb16c9ff9d4a065e50c7b883ae471e9d13706402ad583a924ea5e",
     "schema/openapi.json": "d2ea766c4db73870a4a282896bee8c3bcc548bde5d5cea5224900ebb3ffd9cf3",
-    "specmill.yml": "b92ee77c73cb0939a74f2d46bfadc0913a0a3239d30dd6007919638afd01b084"
+    "specmill.yml": "c63b15fc808502a6721a8251b1a23f4cbddba0d2ec44b97a2d0b5717187e9a19"
   },
   "schema_inventory": {
     "schema/openapi.json": {
@@ -994,13 +1013,1305 @@
           "get_exposure_ivive_tk_exec_summary_by_cichem_id"
         ]
       }
+    },
+    "schema/diagnostics.yml": {
+      "keys": [
+        "GET /actuator/health",
+        "GET /v2/articles/35297437/versions"
+      ],
+      "functions": {
+        "GET /actuator/health": [
+          "cipher_health_probe"
+        ],
+        "GET /v2/articles/35297437/versions": [
+          "figshare_versions_probe"
+        ]
+      }
     }
   },
   "importers": {
     "schema/openapi.json": {
       "source_format": "openapi",
       "importer_version": "1"
+    },
+    "schema/diagnostics.yml": {
+      "source_format": "openapi",
+      "importer_version": "1"
     }
   },
-  "callbacks": "28df520b992b4a4bead0a7a527ee2f4fc64fbcc2892ab364f676113761cbeefc"
+  "callbacks": "28df520b992b4a4bead0a7a527ee2f4fc64fbcc2892ab364f676113761cbeefc",
+  "query_baselines": [
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/details/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/chemical/details/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_chemical_details_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/details/search/by-cicomp-id/{cicompId}",
+      "method": "GET",
+      "path": "/chemical/details/search/by-cicomp-id/{cicompId}",
+      "wrapper": "get_chemical_details_by_cicomp_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/identifiers/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/chemical/identifiers/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_chemical_identifiers_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "synonyms",
+            "full",
+            "header"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/image/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/chemical/image/by-cichem-id/{cichemId}",
+      "wrapper": "get_chemical_image_by_cichem_id",
+      "location": "query",
+      "name": "type",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "png"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/properties/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/chemical/properties/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_chemical_properties_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-chem-props"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/search/contain/{query}",
+      "method": "GET",
+      "path": "/chemical/search/contain/{query}",
+      "wrapper": "get_chemical_search_contain",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/search/equal/{query}",
+      "method": "GET",
+      "path": "/chemical/search/equal/{query}",
+      "wrapper": "get_chemical_search_equal",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "chemistry",
+      "operation_id": "chemistry GET /chemical/search/start-with/{query}",
+      "method": "GET",
+      "path": "/chemical/search/start-with/{query}",
+      "wrapper": "get_chemical_search_start_with",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "collections",
+      "operation_id": "collections GET /chemical/collection/chemicals/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/chemical/collection/chemicals/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_chemical_collection_chemicals_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-exp-cols-histo",
+            "cipher-hzd-cols-histo",
+            "cipher-chm-cols-histo",
+            "cipher-chm-cols",
+            "full",
+            "cipher-exp-cols",
+            "cipher-hzd-cols",
+            "cipher-tk-cols-histo",
+            "cipher-tk-cols",
+            "chemicaldetails"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "collections",
+      "operation_id": "collections GET /chemical/collection/chemicals/search/by-collection-id/{collectionId}",
+      "method": "GET",
+      "path": "/chemical/collection/chemicals/search/by-collection-id/{collectionId}",
+      "wrapper": "get_chemical_collection_chemicals_by_collection_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "chemicaldetails"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "collections",
+      "operation_id": "collections GET /chemical/collections",
+      "method": "GET",
+      "path": "/chemical/collections",
+      "wrapper": "get_chemical_collections",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-exp-cols-histo",
+            "cipher-exp-thmb",
+            "cipher-hzd-cols-histo",
+            "cipher-chm-cols-histo",
+            "cipher-chm-cols",
+            "full",
+            "cipher-exp-cols",
+            "cipher-hzd-thmb",
+            "cipher-hzd-cols",
+            "cipher-tk-cols-histo",
+            "cipher-tk-thmb",
+            "cipher-tk-cols",
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "collections",
+      "operation_id": "collections GET /chemical/collections/search/by-id/{collectionId}",
+      "method": "GET",
+      "path": "/chemical/collections/search/by-id/{collectionId}",
+      "wrapper": "get_chemical_collections_by_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "name"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "collections",
+      "operation_id": "collections GET /chemical/collections/search/by-name/{name}",
+      "method": "GET",
+      "path": "/chemical/collections/search/by-name/{name}",
+      "wrapper": "get_chemical_collections_by_name",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "full",
+            "name"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/emission/predicted/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/emission/predicted/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_emission_predicted_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": false,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "omitted",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-emission-summary",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/emission/production-use/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/emission/production-use/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_emission_production_use_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": false,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "omitted",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-emission-summary",
+            "detail",
+            "cipher-prod-vol"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/emission/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/emission/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_emission_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": false,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "omitted",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-emission-summary",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/intake/inferences/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/intake/inferences/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_intake_inferences_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "compact"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/intake/pathways/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/intake/pathways/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_intake_pathways_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "compact"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/intake/predictions",
+      "method": "GET",
+      "path": "/exposure/intake/predictions",
+      "wrapper": "get_exposure_intake_predictions",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "seem3-consensus-histo"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/intake/predictions/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/intake/predictions/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_intake_predictions_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "seem3-consensus-path-tiles",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/media/sample-summary/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/media/sample-summary/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_media_sample_summary_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": false,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "omitted",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "detail",
+            "cipher-smpl-smry-plot"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "exposure",
+      "operation_id": "exposure GET /exposure/media/study-detections/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/media/study-detections/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_media_study_detections_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": false,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "omitted",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-grp-pop-by-source",
+            "cipher-grp-pop-by-country",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/assessments/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/assessments/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_assessments_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "assessments-cancer-potency",
+            "cipher-exec-summary",
+            "detail",
+            "noncancer-assessments"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/in-vivo/summaries/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_in_vivo_summaries_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-exec-summary",
+            "in-vivo-endocrine-screening",
+            "detail",
+            "in-vivo-human",
+            "in-vivo-dose-response",
+            "in-vivo-mortality-response"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/models/catmos/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/models/catmos/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_models_catmos_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-catmos"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/models/compara/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/models/compara/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_models_compara_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-compara"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/models/toxcast/ar/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_models_toxcast_ar_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-toxcast-ar"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/models/toxcast/er/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/models/toxcast/er/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_models_toxcast_er_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-toxcast-er"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/profiling/htpp/category/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_profiling_htpp_category_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "detail",
+            "summary"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/profiling/htpp/feature/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_profiling_htpp_feature_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-htpp-feature",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/profiling/htpp/pod/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_profiling_htpp_pod_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "detail",
+            "cipher-pod"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/profiling/httr/pod/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_profiling_httr_pod_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-httr-pod",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/profiling/httr/signature/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_profiling_httr_signature_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-httr-signature",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "hazard",
+      "operation_id": "hazard GET /hazard/skin-sensitization/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/skin-sensitization/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_skin_sensitization_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "detail",
+            "summary"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "targeted_assays",
+      "operation_id": "targeted_assays GET /hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/targeted-assays/bioactivity/assay-list/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_targeted_assays_bioactivity_assay_list_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-potency-assay-list",
+            "cipher-potency-tissue"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "targeted_assays",
+      "operation_id": "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/targeted-assays/bioactivity/mc/representative/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_targeted_assays_bioactivity_mc_representative_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-mbc-dist-histo"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "targeted_assays",
+      "operation_id": "targeted_assays GET /hazard/targeted-assays/bioactivity/mc/summary",
+      "method": "GET",
+      "path": "/hazard/targeted-assays/bioactivity/mc/summary",
+      "wrapper": "get_hazard_targeted_assays_bioactivity_mc_summary",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-mc-sum-med-ac50"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "targeted_assays",
+      "operation_id": "targeted_assays GET /hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/targeted-assays/bioactivity/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_targeted_assays_bioactivity_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-potency-details",
+            "detail"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "targeted_assays",
+      "operation_id": "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/targeted-assays/bioactivity/summary/assay-list/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_targeted_assays_bioactivity_summary_assay_list_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-lst-cov-histo",
+            "cipher-lst-active-histo"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "targeted_assays",
+      "operation_id": "targeted_assays GET /hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/hazard/targeted-assays/bioactivity/summary/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_hazard_targeted_assays_bioactivity_summary_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-assay-summary",
+            "cipher-ta-exec-sum"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "toxicokinetics",
+      "operation_id": "toxicokinetics GET /exposure/ivive/chemicals/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/ivive/chemicals/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_ivive_chemicals_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "cipher-ivive-chemicals"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "toxicokinetics",
+      "operation_id": "toxicokinetics GET /exposure/ivive/httk/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/ivive/httk/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_ivive_httk_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "toxicokinetics",
+      "operation_id": "toxicokinetics GET /exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/ivive/invitrotk/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_ivive_invitrotk_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "toxicokinetics",
+      "operation_id": "toxicokinetics GET /exposure/ivive/invivo/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/ivive/invivo/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_ivive_invivo_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "standard"
+          ]
+        }
+      }
+    },
+    {
+      "api": "scytale",
+      "service": "toxicokinetics",
+      "operation_id": "toxicokinetics GET /exposure/ivive/search/by-cichem-id/{cichemId}",
+      "method": "GET",
+      "path": "/exposure/ivive/search/by-cichem-id/{cichemId}",
+      "wrapper": "get_exposure_ivive_by_cichem_id",
+      "location": "query",
+      "name": "projection",
+      "type": "string",
+      "required": true,
+      "status": "baseline",
+      "effective": null,
+      "effective_state": "required",
+      "effective_source": "none",
+      "contract": {
+        "scope": null,
+        "state": "absent",
+        "value": null,
+        "serialization": null,
+        "constraints": {
+          "enum": [
+            "standard"
+          ]
+        }
+      }
+    }
+  ]
 }

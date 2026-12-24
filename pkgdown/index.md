@@ -74,6 +74,8 @@ pak::pkg_install("seanthimons/scytale")
 library(scytale)
 ```
 
+[Diagnose your setup with scytale_sitrep()](articles/getting-started.html#diagnose-your-setup)
+
 [Check your CIPHER API connection](reference/cipher_check_connection.html)
 
 [Make your first API request →](articles/getting-started.html)

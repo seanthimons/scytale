@@ -1,0 +1,11 @@
+id: figshare
+schemas:
+  files: [schema/diagnostics.yml]
+selection:
+  methods: [GET]
+  include: [GET /v2/articles/35297437/versions]
+documentation: false
+defaults:
+  file: R/diagnostics.R
+names:
+  GET /v2/articles/35297437/versions: figshare_versions_probe

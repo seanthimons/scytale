@@ -63,6 +63,60 @@ str(head(samples, 1), max.level = 2)
 These are summaries. For individual measurements, use the
 [remote CIEXPO-Media database](duckdb.html).
 
+## Diagnose your setup
+
+Start with an offline report. `scytale_sitrep()` prints a summary and
+invisibly returns a list. Check `dry_run` if you received a request object
+instead of data. In `local_checks`, the `id` column includes installed package
+versions. A failed package check means the package is missing or below the
+minimum version. Optional packages only affect the features that use them.
+
+```r
+report <- scytale::scytale_sitrep()
+report$dry_run
+report$local_checks
+```
+
+To check specific databases, set `scytale.sitrep_files` to one or more
+local paths, such as the paths returned by `cipher_download()`. Each
+`local.database` row follows the order you supplied. The report checks
+readability and file size without opening DuckDB or verifying checksums.
+
+```r
+previous <- options(scytale.sitrep_files = "~/cipher-data/example.duckdb")
+report <- tryCatch(
+  scytale::scytale_sitrep(log_file = "scytale-report.txt"),
+  finally = options(previous)
+)
+subset(report$local_checks, kind == "file")
+```
+
+By default the report creates no file. An explicit `log_file` replaces
+its contents with the console report. Review it before sharing. Paths are
+hidden by default. Use `show_paths = TRUE` for local inspection only and
+omit `log_file` when doing so.
+
+### Check the services online
+
+```r
+online <- scytale::scytale_sitrep(online = TRUE)
+subset(online$checks, !is.na(component),
+       select = c(id, outcome, reason, http_status, elapsed_ms))
+```
+
+- `probe.cipher_health` checks the HTTP status of CIPHER's health endpoint.
+  Use `cipher_check_connection()` to check the response body for `UP` too.
+- `probe.figshare_versions` checks whether Figshare serves the quarterly
+  article's version list. To compare downloaded snapshots with the latest
+  release, run `cipher_check_updates(dest_dir = "~/cipher-data")` separately.
+- The six endpoint groups show `skipped` because the report makes no
+  individual requests to their data routes.
+
+Each probe has a five-second timeout and sends no credentials. Neither
+follows redirects or retries. Dry-run mode suppresses both checks.
+A `base_url` override in `scytale.request` redirects **both** probes to
+that server. Remove it before checking the public services.
+
 ## Check a request offline
 
 Each endpoint has a reference page with its accepted projections.
@@ -86,8 +140,8 @@ request <- tryCatch(
 request$url
 ```
 
-Both flags apply to CIPHER API wrappers for the current R session. Figshare
-functions still make their own network requests. If `scytale.dry_run` is
+Both flags apply to CIPHER API wrappers for the current R session. Standalone
+Figshare helpers still make their own network requests. If `scytale.dry_run` is
 unset, setting `SCYTALE_DRY_RUN` to `true`, `1` or `yes` enables dry runs. An explicit
 `scytale_dry_run(FALSE)` overrides the environment flag. Use
 `options(scytale.dry_run = NULL)` to restore the environment fallback.

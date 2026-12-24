@@ -1,6 +1,19 @@
 config_version: 1
 # Package identity; keep consistent with DESCRIPTION.
 package: scytale
+sitrep:
+  probes:
+    cipher_health:
+      api: scytale
+      service: cipher_health
+      operation: GET /actuator/health
+      review: 5e1422832aea455ae8ea0f490ae70b848506278d442cf5aedae34d218dbd49f3
+    figshare_versions:
+      api: scytale
+      service: figshare
+      operation: GET /v2/articles/35297437/versions
+      review: 5dd81f520d25cfed8a7ac9e6c0af4cae9442bd70b203e3bcf0d3fd9d2495f072
+      kind: reachability
 # Service configuration files, relative to the package root.
 services:
 - apis/chemistry.yml
@@ -9,6 +22,8 @@ services:
 - apis/hazard.yml
 - apis/targeted_assays.yml
 - apis/toxicokinetics.yml
+- apis/cipher_health.yml
+- apis/figshare.yml
 # Package-wide limits: services cannot re-enable these excluded methods or paths.
 selection:
   methods:

@@ -4,7 +4,7 @@ if (identical(Sys.getenv("GITHUB_ACTIONS"), "true")) {
     install.packages("pak", repos = "https://cloud.r-project.org")
   }
   pak::pkg_install(c(
-    "seanthimons/specmill@5d303ee848b9e700053b33ae6dd1ae174accf378",
+    "seanthimons/specmill@0a0b01025a826f6f68199e9c9fdc92880ac22abd",
     "roxygen2@8.1.1"
   ), ask = FALSE)
 }

@@ -1,0 +1,11 @@
+id: cipher_health
+schemas:
+  files: [schema/diagnostics.yml]
+selection:
+  methods: [GET]
+  include: [GET /actuator/health]
+documentation: false
+defaults:
+  file: R/diagnostics.R
+names:
+  GET /actuator/health: cipher_health_probe

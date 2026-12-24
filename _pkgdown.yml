@@ -78,8 +78,9 @@ reference:
   desc: Explore in vitro and in vivo data and toxicokinetic estimates.
   contents:
   - has_concept("Toxicokinetics endpoints")
-- title: Request controls
+- title: Diagnostics and request controls
   contents:
+  - scytale_sitrep
   - cipher_check_connection
   - scytale_dry_run
   - scytale_run_verbose

@@ -226,7 +226,7 @@ SEEM3 consensus histogram and the `detail` bioactivity response exceeded the
 responses contributed to the schemas. No sample payloads are needed for
 routine offline tests.
 
-The contract passed OpenAPI validation. `specmill::read_operations()` 0.5.2
+The contract passed OpenAPI validation. `specmill::read_operations()` 0.5.17
 read 65 operations with no diagnostics. To repeat the parser check from
 the repository root, run the following in R.
 

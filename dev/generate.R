@@ -31,6 +31,10 @@ generate_main <- function(
   print(table(vapply(result$files, `[[`, '', 'action')))
   if (mode == 'check') {
     coverage <- specmill::inspect_client(root)$coverage
+    # The two private probe routes are outside the pinned public CIPHER schema.
+    probes <- c('cipher_health', 'figshare')
+    stopifnot(all(vapply(coverage[probes], function(x) x$total == 1L, logical(1))))
+    coverage[probes] <- NULL
     for (field in c('total', 'implemented', 'contracts')) {
       stopifnot(
         sum(vapply(coverage, `[[`, integer(1), field)) == manifest$operations

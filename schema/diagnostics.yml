@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: Public endpoints for Scytale diagnostics
+  version: '2026-12-24'
+paths:
+  /actuator/health:
+    get:
+      operationId: cipher_health_probe
+      servers:
+        - url: https://api.chemicalinsights.ul.org
+      responses:
+        '200':
+          description: CIPHER health response
+  /v2/articles/35297437/versions:
+    get:
+      operationId: figshare_versions_probe
+      servers:
+        - url: https://api.figshare.com
+      responses:
+        '200':
+          description: Versions of the quarterly CIPHER article

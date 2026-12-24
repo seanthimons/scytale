@@ -21,7 +21,26 @@ install.packages(c("DBI", "duckdb", "dplyr", "dbplyr"))
 Only `cipher_tbl()` needs dplyr and dbplyr. For `cipher_connect()` and
 `cipher_lookup()` alone, DBI and duckdb are enough.
 
-## Check your connection
+## Check your setup
+
+Run `scytale_sitrep()` to see the installed versions, dry-run and verbose
+settings, and optional database dependencies. The default report stays
+offline and writes no file.
+
+```r
+report <- scytale::scytale_sitrep()
+report$local_checks
+
+# Opt in to two small requests, with no database download
+online <- scytale::scytale_sitrep(online = TRUE)
+subset(online$checks, !is.na(component))
+```
+
+The online report checks CIPHER health by HTTP status and whether Figshare
+can return the quarterly article's version list. A skipped service has no
+individual check. Dry-run mode skips both requests. See the
+[diagnostics guide](https://seanthimons.github.io/scytale/articles/getting-started.html#diagnose-your-setup)
+to check local files or save a log.
 
 Run `scytale::cipher_check_connection()` to check whether the CIPHER API’s
 health endpoint responds and reports `UP`. The result includes the HTTP
@@ -87,7 +106,7 @@ bytes. Pass plain text for path arguments. Use the function's help page to
 see the observed projections. For example, `?get_chemical_search_equal`
 lists `standard` and `full`. To inspect a request offline, turn on
 `scytale_dry_run(TRUE)` and call the wrapper. Restore normal API calls
-with `scytale_dry_run(FALSE)`. This setting only affects CIPHER wrappers.
+with `scytale_dry_run(FALSE)`. Dry-run mode also suppresses online sitrep checks.
 Use `scytale_run_verbose(TRUE)` to see request methods and response status
 codes. [Request diagnostics and controls](https://seanthimons.github.io/scytale/articles/getting-started.html#check-a-request-offline)
 
@@ -304,10 +323,10 @@ The [schema provenance](https://github.com/seanthimons/scytale/blob/main/schema/
 uses the pinned local copy. The other 18 routes have no wrappers.
 
 Install the reviewed generator for development. This checkout was verified
-with specmill 0.5.2 and roxygen2 8.1.1.
+with specmill 0.5.17 and roxygen2 8.1.1.
 
 ```r
-remotes::install_github("seanthimons/specmill@5d303ee848b9e700053b33ae6dd1ae174accf378")
+remotes::install_github("seanthimons/specmill@0a0b01025a826f6f68199e9c9fdc92880ac22abd")
 ```
 
 Run the following from the project root. Review the plan before applying.
@@ -327,6 +346,12 @@ Edit service selection, names, parameter help and fixed request examples in
 Check mode also verifies implementation and contract coverage. Keep
 `.specmill/` under version control. Use `dev/init.R` only to replay the initial
 scaffold in a fresh directory.
+
+The two private diagnostic routes are defined separately in
+`schema/diagnostics.yml`. Review the proposed targets in the plan before
+changing `sitrep.probes` in `specmill.yml`. Keep offline checks in
+`R/sitrep_checks.R`. The generator owns `R/api_sitrep.R` and its help page.
+See [specmill client diagnostics](https://seanthimons.github.io/specmill/articles/troubleshooting.html#client-diagnostics).
 
 The package owns the HTTP helper and session controls. Figshare and DuckDB
 code lives in `R/figshare.R`, `R/updates.R`, `R/download.R`, `R/connect.R` and
